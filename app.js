@@ -95,10 +95,53 @@
   document.querySelectorAll('[data-go]').forEach(el => {
     el.addEventListener('click', (e) => {
       e.preventDefault();
+      closeMobDrawer();
       goToSection(Number(el.dataset.go));
     });
   });
   setTimeout(() => moveUnderline(0), 80);
+
+  /* ---------- 2B. MOBILE DRAWER & SCROLLSPY ---------- */
+  const mobMenuBtn = document.getElementById('mobMenuBtn');
+  const mobCloseBtn = document.getElementById('mobCloseBtn');
+  const mobDrawer = document.getElementById('mobDrawer');
+  const mobBackdrop = document.getElementById('mobBackdrop');
+  const mobLinks = [...document.querySelectorAll('.mob-link')];
+
+  function openMobDrawer() {
+    if (!mobDrawer) return;
+    mobDrawer.classList.add('open');
+    mobBackdrop.classList.add('open');
+    mobDrawer.setAttribute('aria-hidden', 'false');
+    mobMenuBtn.setAttribute('aria-expanded', 'true');
+  }
+  function closeMobDrawer() {
+    if (!mobDrawer) return;
+    mobDrawer.classList.remove('open');
+    mobBackdrop.classList.remove('open');
+    mobDrawer.setAttribute('aria-hidden', 'true');
+    mobMenuBtn.setAttribute('aria-expanded', 'false');
+  }
+  if (mobMenuBtn) mobMenuBtn.addEventListener('click', openMobDrawer);
+  if (mobCloseBtn) mobCloseBtn.addEventListener('click', closeMobDrawer);
+  if (mobBackdrop) mobBackdrop.addEventListener('click', closeMobDrawer);
+
+  function setMobActive(idx) {
+    mobLinks.forEach((lnk, i) => lnk.classList.toggle('active', i === idx));
+  }
+  const mobObserver = new IntersectionObserver((entries) => {
+    if (isDesktop()) return;
+    entries.forEach(en => {
+      if (en.isIntersecting) {
+        const idx = pages.indexOf(en.target);
+        if (idx >= 0) {
+          curIdx = idx;
+          setMobActive(idx);
+        }
+      }
+    });
+  }, { threshold: 0.35 });
+  pages.forEach(p => mobObserver.observe(p));
 
   /* ---------- 3. HERO PV 001 / PV 002 SWITCHER ---------- */
   const pvBtns = [...document.querySelectorAll('.pv-btn')];
@@ -391,10 +434,35 @@
       tiltX = Math.max(0.35, Math.min(1.15, tiltX + (e.clientY - lastY) * 0.005));
       lastX = e.clientX; lastY = e.clientY;
     });
+    // Single-finger touch drag rotate for mobile
+    wrap.addEventListener('touchstart', (e) => {
+      if (e.touches.length === 1) {
+        dragging = true;
+        lastX = e.touches[0].clientX;
+        lastY = e.touches[0].clientY;
+      }
+    }, { passive: true });
+    wrap.addEventListener('touchmove', (e) => {
+      if (!dragging || e.touches.length !== 1) return;
+      e.preventDefault();
+      const tx = e.touches[0].clientX;
+      const ty = e.touches[0].clientY;
+      rotY += (tx - lastX) * 0.008;
+      tiltX = Math.max(0.35, Math.min(1.15, tiltX + (ty - lastY) * 0.006));
+      lastX = tx; lastY = ty;
+    }, { passive: false });
+    wrap.addEventListener('touchend', () => { dragging = false; });
     wrap.addEventListener('wheel', (e) => {
       e.preventDefault();
       zoom = Math.max(0.68, Math.min(1.45, zoom - e.deltaY * 0.0008));
     }, { passive: false });
+
+    const zIn = document.getElementById('prtsZoomIn');
+    const zOut = document.getElementById('prtsZoomOut');
+    const zRst = document.getElementById('prtsReset');
+    if (zIn) zIn.addEventListener('click', () => { zoom = Math.min(1.45, zoom + 0.16); });
+    if (zOut) zOut.addEventListener('click', () => { zoom = Math.max(0.65, zoom - 0.16); });
+    if (zRst) zRst.addEventListener('click', () => window._resetPrtsMap());
 
     function hexToXZ(q, r, sz) {
       return { x: sz * (Math.sqrt(3) * q + (Math.sqrt(3) / 2) * r), z: sz * (1.5 * r) };
@@ -428,9 +496,10 @@
       ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
       ctx.clearRect(0, 0, w, h);
 
-      // Subtle HUD concentric radar rings
-      const cx = w * 0.54;
-      const cy = h * 0.60;
+      // Subtle HUD concentric radar rings (centered on mobile with extra top clearance)
+      const isMobMap = w < 768;
+      const cx = isMobMap ? w * 0.50 : w * 0.54;
+      const cy = isMobMap ? h * 0.66 : h * 0.60;
       ctx.strokeStyle = 'rgba(34, 184, 238, 0.10)';
       ctx.lineWidth = 1;
       [120, 210, 300].forEach(rad => {
@@ -443,7 +512,7 @@
 
       const hexSz = 36;
       const elevPx = 22;
-      const scale = zoom * Math.min(w / 760, h / 460);
+      const scale = zoom * (isMobMap ? Math.min(w / 580, h / 430) : Math.min(w / 760, h / 460));
 
       // Depth-sort tiles back-to-front
       const sorted = tiles.map(t => {
@@ -553,19 +622,22 @@
   `).join('');
 
   function layoutCoverflow() {
+    const vw = window.innerWidth;
+    const stepX = vw < 640 ? Math.min(130, vw * 0.34) : (vw < 1024 ? 190 : 255);
+    const stepZ = vw < 640 ? 90 : 140;
     const cards = [...cfEl.querySelectorAll('.cf-card')];
     cards.forEach((card, i) => {
       let diff = i - cfIdx;
       if (diff > PILLARS.length / 2) diff -= PILLARS.length;
       if (diff < -PILLARS.length / 2) diff += PILLARS.length;
       const abs = Math.abs(diff);
-      const tx = diff * 255;
-      const tz = -abs * 140;
-      const ry = -diff * 24;
+      const tx = diff * stepX;
+      const tz = -abs * stepZ;
+      const ry = -diff * (vw < 640 ? 18 : 24);
       const sc = abs === 0 ? 1.0 : abs === 1 ? 0.84 : 0.68;
       card.style.transform = `translate3d(${tx}px, 0, ${tz}px) rotateY(${ry}deg) scale(${sc})`;
       card.style.zIndex = 10 - abs;
-      card.style.opacity = abs > 2 ? 0 : (abs === 0 ? 1 : 0.72);
+      card.style.opacity = abs > 2 ? 0 : (abs === 0 ? 1 : (vw < 640 && abs > 1 ? 0 : 0.72));
       card.style.filter = abs === 0 ? 'none' : 'brightness(0.76) saturate(0.85)';
     });
     document.getElementById('cfCounter').textContent = `0${cfIdx + 1} / 0${PILLARS.length}`;
@@ -574,6 +646,16 @@
   cfEl.querySelectorAll('.cf-card').forEach(c => c.addEventListener('click', () => { cfIdx = Number(c.dataset.cf); layoutCoverflow(); }));
   document.getElementById('cfPrev').addEventListener('click', () => { cfIdx = (cfIdx - 1 + PILLARS.length) % PILLARS.length; layoutCoverflow(); });
   document.getElementById('cfNext').addEventListener('click', () => { cfIdx = (cfIdx + 1) % PILLARS.length; layoutCoverflow(); });
+  // Touch swipe support for Coverflow
+  let cfTouchX = 0;
+  cfEl.addEventListener('touchstart', (e) => { cfTouchX = e.touches[0].clientX; }, { passive: true });
+  cfEl.addEventListener('touchend', (e) => {
+    const dx = e.changedTouches[0].clientX - cfTouchX;
+    if (Math.abs(dx) > 40) {
+      cfIdx = (cfIdx + (dx < 0 ? 1 : -1) + PILLARS.length) % PILLARS.length;
+      layoutCoverflow();
+    }
+  });
 
   /* ---------- 8. COMIC & STORY — CURVED VERTICAL ARC ---------- */
   const CHAPTERS = [
@@ -596,13 +678,14 @@
   `).join('');
 
   function layoutArc() {
+    const isMob = window.innerWidth < 640;
     arcWrap.querySelectorAll('.arc-slide').forEach((el, i) => {
       let diff = i - arcIdx;
       if (diff > CHAPTERS.length / 2) diff -= CHAPTERS.length;
       if (diff < -CHAPTERS.length / 2) diff += CHAPTERS.length;
-      const ty = diff * 104;
-      const tx = Math.abs(diff) * 40;
-      const rot = diff * 6;
+      const ty = diff * (isMob ? 86 : 104);
+      const tx = Math.abs(diff) * (isMob ? 10 : 40);
+      const rot = diff * (isMob ? 3 : 6);
       el.style.transform = `translate(${tx}px, ${ty}px) rotate(${rot}deg) scale(${diff === 0 ? 1 : 0.86})`;
       el.style.opacity = Math.abs(diff) > 1 ? 0 : (diff === 0 ? 1 : 0.62);
       el.style.pointerEvents = Math.abs(diff) > 1 ? 'none' : 'auto';
@@ -611,6 +694,20 @@
     document.getElementById('arcIdx').textContent = `0${arcIdx + 1} / 0${CHAPTERS.length}`;
   }
   layoutArc();
+  window.addEventListener('resize', () => { layoutCoverflow(); layoutArc(); });
+  let arcTouchY = 0, arcTouchX = 0;
+  arcWrap.addEventListener('touchstart', (e) => {
+    arcTouchX = e.touches[0].clientX;
+    arcTouchY = e.touches[0].clientY;
+  }, { passive: true });
+  arcWrap.addEventListener('touchend', (e) => {
+    const dx = e.changedTouches[0].clientX - arcTouchX;
+    const dy = e.changedTouches[0].clientY - arcTouchY;
+    if (Math.abs(dx) > 40 && Math.abs(dx) > Math.abs(dy)) {
+      arcIdx = (arcIdx + (dx < 0 ? 1 : -1) + CHAPTERS.length) % CHAPTERS.length;
+      layoutArc();
+    }
+  });
   arcWrap.querySelectorAll('.arc-slide').forEach(el => el.addEventListener('click', () => {
     const idx = Number(el.dataset.arc);
     if (idx === arcIdx) {

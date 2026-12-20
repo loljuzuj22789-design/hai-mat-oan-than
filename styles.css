@@ -893,10 +893,156 @@ html, body {
   background: radial-gradient(circle at 50% 42%, #1d2a36 0%, #0d1218 100%);
   box-shadow: 0 24px 60px rgba(0,0,0,0.48);
 }
+.prts-viewport {
+  position: absolute;
+  inset: 0;
+}
 #prtsCanvasWrap {
   position: absolute;
   inset: 0;
   cursor: grab;
+  touch-action: none;
+}
+.prts-touch-ctrls {
+  display: none;
+  position: absolute;
+  right: 10px;
+  bottom: 10px;
+  z-index: 9;
+  gap: 6px;
+}
+.prts-touch-ctrls button {
+  width: 34px;
+  height: 34px;
+  background: rgba(14, 19, 24, 0.86);
+  border: 1px solid rgba(255, 255, 255, 0.42);
+  color: #ffffff;
+  font-family: var(--ak-font-ui);
+  font-size: 17px;
+  font-weight: 700;
+  cursor: pointer;
+}
+.prts-touch-ctrls button:active {
+  background: var(--ak-cyan);
+  color: var(--ak-ink);
+}
+
+/* Mobile Menu Button & Drawer (hidden on desktop) */
+.mob-menu-btn {
+  display: none;
+  width: 36px;
+  height: 36px;
+  background: transparent;
+  border: 1px solid rgba(255, 255, 255, 0.36);
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 5px;
+  cursor: pointer;
+}
+.mob-menu-btn span {
+  display: block;
+  width: 18px;
+  height: 2px;
+  background: #ffffff;
+}
+.mob-backdrop {
+  position: fixed;
+  inset: 0;
+  z-index: 1200;
+  background: rgba(8, 12, 16, 0.68);
+  backdrop-filter: blur(4px);
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity 0.25s ease;
+}
+.mob-backdrop.open { opacity: 1; pointer-events: auto; }
+.mob-drawer {
+  position: fixed;
+  top: 0; right: 0; bottom: 0;
+  width: min(300px, 82vw);
+  z-index: 1250;
+  background: rgba(16, 20, 25, 0.96);
+  backdrop-filter: blur(12px);
+  border-left: 2px solid var(--ak-cyan);
+  transform: translateX(100%);
+  transition: transform 0.3s var(--ak-ease);
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+}
+.mob-drawer.open { transform: translateX(0); }
+.mob-drawer-head {
+  height: var(--nav-h);
+  padding: 0 18px;
+  border-bottom: 1px solid rgba(255, 255, 255, 0.22);
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  color: #ffffff;
+}
+.mob-drawer-title {
+  font-family: var(--ak-font-ui);
+  font-size: 12px;
+  font-weight: 700;
+  letter-spacing: 0.24em;
+  background: rgba(16, 20, 25, 0.72);
+  padding: 4px 10px;
+}
+.mob-close-btn {
+  width: 34px; height: 34px;
+  background: rgba(16, 20, 25, 0.78);
+  border: 1px solid rgba(255, 255, 255, 0.42);
+  color: #ffffff;
+  font-size: 22px;
+  cursor: pointer;
+}
+.mob-drawer-links {
+  display: flex;
+  flex-direction: column;
+  padding: 16px 0;
+  flex: 1;
+}
+.mob-link {
+  background: none;
+  border: none;
+  border-bottom: 1px solid rgba(255, 255, 255, 0.08);
+  color: rgba(255, 255, 255, 0.8);
+  font-family: var(--ak-font-display);
+  font-size: 18px;
+  letter-spacing: 0.16em;
+  text-align: left;
+  padding: 14px 22px;
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  cursor: pointer;
+}
+.mob-link span {
+  font-family: var(--ak-font-ui);
+  font-size: 12px;
+  color: var(--ak-cyan);
+  letter-spacing: 0.18em;
+}
+.mob-link.active {
+  background: rgba(34, 184, 238, 0.14);
+  color: #ffffff;
+  border-left: 4px solid var(--ak-cyan);
+}
+.mob-drawer-foot {
+  padding: 16px 22px 24px;
+  border-top: 1px solid rgba(255, 255, 255, 0.16);
+  color: #ffffff;
+  font-family: var(--ak-font-serif);
+  letter-spacing: 0.14em;
+}
+.mob-drawer-foot small {
+  display: block;
+  margin-top: 6px;
+  font-family: var(--ak-font-ui);
+  font-size: 10.5px;
+  letter-spacing: 0.1em;
+  color: rgba(255, 255, 255, 0.62);
 }
 #prtsCanvasWrap:active { cursor: grabbing; }
 .prts-aerial {
@@ -1454,15 +1600,171 @@ html, body {
 .reader-box img { width: 100%; aspect-ratio: 16/9; object-fit: cover; margin: 14px 0; border: 1px solid var(--ak-ink); }
 .reader-box p { font-size: 14.5px; line-height: 1.75; color: #262e34; margin-bottom: 12px; }
 
-/* ---------- Responsive Fallback ---------- */
+/* ---------- Responsive Tablet & Mobile Architecture ---------- */
 @media (max-width: 1023px) {
-  .home-share, .nav-status, .nav-brand span { display: none; }
-  .home-nav { padding: 0 18px; }
-  .nav-tabs { gap: 14px; overflow-x: auto; }
-  .home-page { padding: calc(var(--nav-h) + 28px) 20px 44px; height: auto; }
-  .char-dossier, .news-wrap, .comic-split { grid-template-columns: 1fr; }
-  .gal-grid { grid-template-columns: repeat(2, 1fr); }
-  .home-footer { height: auto; padding: 28px 20px; flex-direction: column; align-items: flex-start; }
+  :root { --nav-h: 60px; }
+  html, body { overflow-x: hidden; height: auto; min-height: 100%; }
+  .home-share, .nav-status, .nav-tabs, .comic-side-tab { display: none; }
+  .mob-menu-btn { display: flex; }
+
+  .home-nav { padding: 0 16px; }
+  .nav-brand { border-right: none; padding-right: 0; gap: 8px; }
+  .nav-brand img { height: 28px; }
+  .nav-brand span { display: inline; font-size: 12px; letter-spacing: 0.12em; }
+  .nav-right { gap: 10px; }
+  .bgm-btn { width: 34px; height: 34px; }
+
+  .home-wrap { transform: none !important; }
+  .home-page {
+    min-height: auto;
+    height: auto;
+    padding: calc(var(--nav-h) + 24px) 18px 46px;
+  }
+  .section-line { left: 18px; right: 18px; bottom: 14px; }
+  .sec-head { margin-bottom: 18px; flex-direction: column; gap: 4px; }
+  .sec-head span { font-size: 11px; letter-spacing: 0.18em; }
+
+  /* Hero */
+  .page-kv { min-height: 100svh; padding: 0; }
+  .kv-fluted { width: 16%; }
+  .kv-inner {
+    min-height: 100svh;
+    padding: calc(var(--nav-h) + 20px) 18px 48px;
+    gap: 28px;
+  }
+  .kv-top-tag { font-size: 10.5px; letter-spacing: 0.14em; padding: 5px 10px; }
+  .kv-bottom {
+    flex-direction: column-reverse;
+    align-items: flex-start;
+    gap: 20px;
+  }
+  .kv-right { align-items: flex-start; text-align: left; }
+  .kv-logo { width: 148px; }
+  .kv-wordmark-sub { font-size: 12px; letter-spacing: 0.24em; }
+  .kv-left { width: 100%; }
+  .kv-watermark { font-size: 2.8rem; margin-bottom: -10px; }
+  .kv-tagline { font-size: 11.5px; letter-spacing: 0.14em; }
+  .store-row { display: grid; grid-template-columns: repeat(2, 1fr); gap: 8px; }
+  .store-badge { min-width: 0; padding: 9px 12px; }
+  .store-badge:nth-child(3) { grid-column: 1 / -1; }
+
+  /* Character (Visual-first reorder) */
+  .char-dossier {
+    grid-template-columns: 1fr;
+    gap: 18px;
+    height: auto;
+  }
+  .char-center { order: 1; height: 360px; }
+  .char-frame-sq { width: 82%; height: 80%; box-shadow: 10px 10px 0 rgba(26,29,32,0.08); }
+  .char-img { max-height: 390px; height: 106%; }
+  .char-big-num { font-size: 88px; }
+  .char-right { order: 2; }
+  .char-slot.locked { display: none; }
+  .char-grid-2x3 { grid-template-columns: repeat(2, 1fr); }
+  .char-slot { aspect-ratio: 16 / 10; }
+  .char-left { order: 3; }
+  .char-emblem-wm { width: 140px; top: 18px; right: 0; left: auto; }
+  .char-bio { max-width: 100%; font-size: 13.5px; }
+  .e-toggle { display: flex; width: 100%; }
+  .e-btn { flex: 1; padding: 10px 12px; }
+
+  /* News */
+  .news-wrap { grid-template-columns: 1fr; gap: 26px; }
+  .news-card-feat { box-shadow: 6px 6px 0 var(--ak-ink); }
+  .news-card-bar { flex-wrap: wrap; padding: 12px 14px; }
+  .news-card-bar strong { font-size: 15px; }
+  .folder-tabs { overflow-x: auto; flex-wrap: nowrap; }
+  .folder-tab { white-space: nowrap; padding: 8px 16px 8px 12px; font-size: 12px; }
+
+  /* Comic */
+  .comic-split { grid-template-columns: 1fr; gap: 28px; }
+  .comic-book { width: 220px; }
+  .comic-arc-wrap { height: 320px; }
+  .arc-slide {
+    width: 94%;
+    grid-template-columns: 92px 1fr;
+    padding: 12px;
+    gap: 12px;
+  }
+  .arc-slide img { width: 92px; height: 68px; }
+  .arc-slide h4 { font-size: 14.5px; }
+  .arc-slide p { font-size: 11.5px; }
+  .arc-nav { margin-top: 26px; }
+
+  /* Gallery */
+  .gal-grid { grid-template-columns: repeat(2, 1fr); gap: 14px; }
+
+  /* Modals — Critical Lightbox Inside-Frame Close Fix */
+  .ak-modal { padding: 14px; }
+  .lightbox-frame { max-height: 90vh; overflow-y: auto; }
+  .lightbox-x {
+    top: 0; right: 0;
+    width: 42px; height: 42px;
+    z-index: 10;
+    background: rgba(20, 24, 28, 0.88);
+  }
+  .lightbox-bar { flex-direction: column; align-items: flex-start; gap: 10px; }
+  .lightbox-dl { width: 100%; text-align: center; }
+  .roster-sheet { max-height: 86vh; overflow-y: auto; padding: 20px 14px; }
+  .roster-grid { grid-template-columns: repeat(2, 1fr); gap: 10px; }
+  .reader-box { padding: 20px 18px; box-shadow: 6px 6px 0 var(--ak-cyan); }
+  .reader-box h3 { font-size: 21px; }
+
+  /* Footer */
+  .home-footer {
+    height: auto;
+    padding: 28px 18px 34px;
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 18px;
+  }
+  .footer-left img { height: 50px; }
   .footer-right { text-align: left; }
-  .footer-links { justify-content: flex-start; }
+  .footer-links { justify-content: flex-start; flex-wrap: wrap; gap: 12px 16px; }
+}
+
+@media (max-width: 767px) {
+  /* Discover PRTS 3D Map stacked cleanly with zero card overlap */
+  .prts-stage {
+    height: auto;
+    display: flex;
+    flex-direction: column;
+  }
+  .prts-viewport {
+    position: relative;
+    height: 340px;
+    width: 100%;
+    overflow: hidden;
+  }
+  .prts-os-bar {
+    top: 8px; left: 8px; right: 8px;
+    padding: 6px 10px;
+    font-size: 10px;
+    letter-spacing: 0.12em;
+    flex-wrap: wrap;
+    gap: 6px;
+  }
+  .prts-toggle-btn { font-size: 10.5px; padding: 4px 9px; }
+  .prts-pin-label { font-size: 10px; padding: 2px 6px; }
+  .prts-touch-ctrls { display: flex; }
+  .prts-card {
+    position: static;
+    width: 100%;
+    border: none;
+    border-top: 1px solid rgba(255,255,255,0.2);
+    border-left: 3.5px solid var(--ak-cyan);
+    padding: 14px;
+  }
+  .prts-hint { display: none; }
+}
+
+@media (max-width: 639px) {
+  .news-row { flex-direction: column; align-items: flex-start; gap: 3px; }
+  .coverflow-viewport { height: 270px; }
+  .cf-card { width: 84vw; max-width: 340px; }
+  .cf-caption { padding: 10px 12px; }
+  .cf-caption h3 { font-size: 15px; }
+  .cf-caption p { font-size: 11px; line-height: 1.4; }
+  .cf-controls { margin-top: 12px; }
+  .gal-grid { grid-template-columns: 1fr; }
 }

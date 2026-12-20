@@ -3,6 +3,7 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="theme-color" content="#121519" />
   <title>HAI MẶT – OÁN THÂN | Kinh Dị Dân Gian Bắc Bộ</title>
   <meta name="description" content="Hai Mặt – Oán Thân: Game kinh dị sinh tồn tâm lý dân gian Việt Nam bối cảnh làng Bắc Bộ đầu thế kỷ XX. Giao diện phong cách Arknights Tactical High-Key." />
   <link rel="preconnect" href="https://fonts.googleapis.com" />
@@ -52,8 +53,33 @@
           <circle cx="18" cy="16" r="3"/>
         </svg>
       </button>
+      <button class="mob-menu-btn" id="mobMenuBtn" aria-label="Menu" aria-expanded="false">
+        <span></span><span></span><span></span>
+      </button>
     </div>
   </header>
+
+  <!-- MOBILE SLIDE-IN NAVIGATION DRAWER -->
+  <div class="mob-backdrop" id="mobBackdrop"></div>
+  <aside class="mob-drawer" id="mobDrawer" aria-hidden="true">
+    <div class="mob-drawer-head hatch-light">
+      <div class="mob-drawer-title">NAV // DIRECTORY</div>
+      <button class="mob-close-btn" id="mobCloseBtn" aria-label="Đóng menu">×</button>
+    </div>
+    <nav class="mob-drawer-links">
+      <button class="mob-link active" data-go="0"><span>01</span>HOME</button>
+      <button class="mob-link" data-go="1"><span>02</span>CHARACTER</button>
+      <button class="mob-link" data-go="2"><span>03</span>NEWS</button>
+      <button class="mob-link" data-go="3"><span>04</span>DISCOVER</button>
+      <button class="mob-link" data-go="4"><span>05</span>GAMEPLAY</button>
+      <button class="mob-link" data-go="5"><span>06</span>COMIC</button>
+      <button class="mob-link" data-go="6"><span>07</span>GALLERY</button>
+    </nav>
+    <div class="mob-drawer-foot">
+      <div>HAI MẶT – OÁN THÂN</div>
+      <small>Đinh Trần Hồng Anh · Nguyễn Thị Anh · Nguyễn Mai Giang</small>
+    </div>
+  </aside>
 
   <!-- RIGHT VERTICAL SOCIAL RAIL (.home-share) -->
   <aside class="home-share">
@@ -163,11 +189,11 @@
         <div class="char-right">
           <div class="char-grid-2x3">
             <div class="char-slot active" data-char="lien">
-              <img src="assets/V5_03_Spotlight_Nu_GiengDoi.png" alt="Liên" />
+              <img src="assets/V5_03_Spotlight_Nu_GiengDoi.png" alt="Liên" loading="lazy" decoding="async" />
               <span>01 · LIÊN</span>
             </div>
             <div class="char-slot" data-char="minh">
-              <img src="assets/V5_04_Spotlight_Nam_PhuHo.png" alt="Minh" />
+              <img src="assets/V5_04_Spotlight_Nam_PhuHo.png" alt="Minh" loading="lazy" decoding="async" />
               <span>02 · MINH</span>
             </div>
             <div class="char-slot locked">03 // SEALED</div>
@@ -235,19 +261,27 @@
       </div>
 
       <div class="prts-stage">
-        <div id="prtsCanvasWrap"></div>
-        <img class="prts-aerial" id="prtsAerial" src="assets/V5_06_Discover_TwilightMap.png" alt="Twilight Village Aerial" />
+        <div class="prts-viewport">
+          <div id="prtsCanvasWrap"></div>
+          <img class="prts-aerial" id="prtsAerial" src="assets/V5_06_Discover_TwilightMap.png" alt="Twilight Village Aerial" loading="lazy" decoding="async" />
 
-        <div class="prts-os-bar">
-          <span>POWERED BY PRTS ARCHIVE — LÀNG VEN HỒ BẮC BỘ (1920s)</span>
-          <div class="prts-mode-toggle">
-            <button class="prts-toggle-btn active" id="modeHexBtn">3D PRTS HEX</button>
-            <button class="prts-toggle-btn" id="modeAerialBtn">AERIAL RENDER</button>
+          <div class="prts-os-bar">
+            <span>POWERED BY PRTS ARCHIVE — LÀNG VEN HỒ BẮC BỘ (1920s)</span>
+            <div class="prts-mode-toggle">
+              <button class="prts-toggle-btn active" id="modeHexBtn">3D PRTS HEX</button>
+              <button class="prts-toggle-btn" id="modeAerialBtn">AERIAL RENDER</button>
+            </div>
+          </div>
+
+          <!-- Projected 3D-to-2D Sector Pins -->
+          <div id="prtsPinsLayer"></div>
+
+          <div class="prts-touch-ctrls" aria-label="Điều khiển bản đồ">
+            <button type="button" id="prtsZoomIn" aria-label="Phóng to">+</button>
+            <button type="button" id="prtsZoomOut" aria-label="Thu nhỏ">−</button>
+            <button type="button" id="prtsReset" aria-label="Đặt lại góc nhìn">↺</button>
           </div>
         </div>
-
-        <!-- Projected 3D-to-2D Sector Pins -->
-        <div id="prtsPinsLayer"></div>
 
         <div class="prts-card">
           <small id="mapNodeCode">NODE // 01 · NHÀ PHÚ HỘ</small>
@@ -295,7 +329,7 @@
       <div class="comic-split">
         <div class="comic-book-stage">
           <div class="comic-book">
-            <img src="assets/V5_01_Hero_CongChua.png" alt="Comic Cover" />
+            <img src="assets/V5_01_Hero_CongChua.png" alt="Comic Cover" loading="lazy" decoding="async" />
             <div class="comic-book-overlay">
               <span class="vol">ARCHIVE COMIC // VOL.01</span>
               <div>
@@ -348,7 +382,7 @@
     <!-- COMPACT FOOTER (.home-footer — 158px) -->
     <footer class="home-footer">
       <div class="footer-left">
-        <img src="assets/logo_main.png" alt="Hai Mặt – Oán Thân" />
+        <img src="assets/logo_main.png" alt="Hai Mặt – Oán Thân" loading="lazy" decoding="async" />
         <div>
           <h4>HAI MẶT – OÁN THÂN</h4>
           <p>SURVIVAL &amp; PSYCHOLOGICAL FOLKLORE HORROR · BẮC BỘ ĐẦU THẾ KỶ XX</p>
@@ -376,11 +410,11 @@
       <button class="roster-back" id="closeRoster">↵ BACK</button>
       <div class="roster-grid">
         <div class="roster-card" data-pick="lien">
-          <img src="assets/V5_03_Spotlight_Nu_GiengDoi.png" alt="Liên" />
+          <img src="assets/V5_03_Spotlight_Nu_GiengDoi.png" alt="Liên" loading="lazy" decoding="async" />
           <div>01 · LIÊN — OAN HỒN HAI ĐẦU</div>
         </div>
         <div class="roster-card" data-pick="minh">
-          <img src="assets/V5_04_Spotlight_Nam_PhuHo.png" alt="Minh" />
+          <img src="assets/V5_04_Spotlight_Nam_PhuHo.png" alt="Minh" loading="lazy" decoding="async" />
           <div>02 · MINH — THẦY THUỐC</div>
         </div>
         <div class="roster-card locked">03 // CLASSIFIED</div>
