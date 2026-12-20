@@ -27,7 +27,16 @@
   --rail-w: 45px;
 }
 
-* { box-sizing: border-box; margin: 0; padding: 0; }
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+  -webkit-tap-highlight-color: transparent;
+}
+html {
+  -webkit-text-size-adjust: 100%;
+  text-size-adjust: 100%;
+}
 html, body {
   width: 100%;
   height: 100%;
@@ -35,6 +44,13 @@ html, body {
   color: var(--ak-ink);
   font-family: var(--ak-font-body);
   -webkit-font-smoothing: antialiased;
+}
+body.no-scroll {
+  overflow: hidden;
+  touch-action: none;
+}
+button, a, .char-slot, .gal-card, .prts-pin, .roster-card, .news-row {
+  touch-action: manipulation;
 }
 
 @media (min-width: 1024px) {
@@ -469,6 +485,7 @@ html, body {
   padding: 0;
   background: #0e1318;
 }
+.kv-bg-ambient { display: none; }
 .kv-bg {
   position: absolute;
   inset: 0;
@@ -625,6 +642,62 @@ html, body {
   letter-spacing: 0.34em;
   color: #ffffff;
   text-shadow: 0 2px 10px rgba(0,0,0,0.55);
+}
+
+/* PC Cinema Stage Optimization for wide 2:1 PV 001 launch banner */
+@media (min-width: 1024px) {
+  .kv-bg-ambient {
+    display: block;
+    position: absolute;
+    inset: 0;
+    background-size: cover;
+    background-position: center;
+    filter: blur(28px) brightness(0.30) saturate(1.15);
+    transform: scale(1.12);
+    opacity: 0;
+    transition: opacity 0.8s var(--ak-ease);
+    pointer-events: none;
+    z-index: 0;
+  }
+  .page-kv.pv0-active .kv-bg-ambient { opacity: 1; }
+  #kvBg0 {
+    top: calc(var(--nav-h) + 14px);
+    bottom: 132px;
+    left: 32px;
+    right: calc(var(--rail-w) + 32px);
+    background-size: contain;
+    background-repeat: no-repeat;
+    background-position: center center;
+    transform: scale(1);
+    filter: drop-shadow(0 24px 56px rgba(0, 0, 0, 0.72));
+    z-index: 1;
+  }
+  #kvBg0.active { opacity: 1; transform: scale(1.015); }
+  .kv-fluted { transition: opacity 0.5s var(--ak-ease); }
+  .page-kv.pv0-active .kv-fluted { opacity: 0; }
+  .page-kv.pv0-active .kv-scrim {
+    background: linear-gradient(
+      180deg,
+      rgba(10,14,18,0.22) 0%,
+      rgba(10,14,18,0.0) 16%,
+      rgba(10,14,18,0.0) 76%,
+      rgba(10,14,18,0.88) 100%
+    );
+  }
+  .page-kv.pv0-active .kv-inner {
+    padding: calc(var(--nav-h) + 18px) calc(var(--rail-w) + 36px) 44px 36px;
+  }
+  .page-kv.pv0-active .kv-watermark,
+  .page-kv.pv0-active .kv-logo {
+    display: none;
+  }
+  .page-kv.pv0-active .kv-tagline {
+    margin-bottom: 8px;
+    font-size: 12px;
+  }
+  .page-kv.pv0-active .pv-bar {
+    margin-bottom: 4px;
+  }
 }
 
 /* ---------- Section 2: CHARACTER (.page-character) — Clean 3-Column Dossier ---------- */
@@ -954,6 +1027,7 @@ html, body {
   inset: 0;
   cursor: grab;
   touch-action: none;
+  overscroll-behavior: contain;
 }
 .prts-touch-ctrls {
   display: none;
@@ -1808,58 +1882,89 @@ html, body {
 /* ---------- Responsive Tablet & Mobile Architecture ---------- */
 @media (max-width: 1023px) {
   :root { --nav-h: 60px; }
-  html, body { overflow-x: hidden; height: auto; min-height: 100%; }
+  html, body {
+    overflow-x: hidden;
+    overflow-x: clip;
+    height: auto;
+    min-height: 100%;
+  }
   .home-share, .nav-status, .nav-tabs, .comic-side-tab { display: none; }
-  .mob-menu-btn { display: flex; }
+  .mob-menu-btn { display: flex; width: 42px; height: 42px; }
+  .mob-link { min-height: 46px; }
+  .mob-drawer, .roster-sheet, .reader-box, .lightbox-frame {
+    overscroll-behavior: contain;
+  }
+  .mob-drawer {
+    padding-top: env(safe-area-inset-top);
+    padding-bottom: env(safe-area-inset-bottom);
+  }
 
-  .home-nav { padding: 0 16px; }
+  .home-nav {
+    height: calc(var(--nav-h) + env(safe-area-inset-top));
+    padding: env(safe-area-inset-top) max(14px, env(safe-area-inset-right)) 0 max(14px, env(safe-area-inset-left));
+  }
   .nav-brand { border-right: none; padding-right: 0; gap: 8px; }
   .nav-brand img { height: 28px; }
-  .nav-brand span { display: inline; font-size: 12px; letter-spacing: 0.12em; }
+  .nav-brand span { display: inline; font-size: 12px; letter-spacing: 0.12em; white-space: nowrap; }
   .nav-right { gap: 10px; }
-  .bgm-btn { height: 32px; padding: 0 9px; }
+  .bgm-btn { min-height: 38px; height: 38px; padding: 0 10px; }
   .bgm-toast {
-    left: 14px;
-    right: 14px;
-    bottom: 16px;
+    left: max(12px, env(safe-area-inset-left));
+    right: max(12px, env(safe-area-inset-right));
+    bottom: calc(10px + env(safe-area-inset-bottom));
     justify-content: center;
-    font-size: 11px;
-    padding: 9px 12px;
+    font-size: 10px;
+    padding: 7px 10px;
   }
 
   .home-wrap { transform: none !important; }
+  .home-page, .home-footer {
+    scroll-margin-top: calc(var(--nav-h) + env(safe-area-inset-top));
+  }
   .home-page {
     min-height: auto;
     height: auto;
-    padding: calc(var(--nav-h) + 24px) 18px 46px;
+    padding: calc(var(--nav-h) + env(safe-area-inset-top) + 24px) max(16px, env(safe-area-inset-right)) 46px max(16px, env(safe-area-inset-left));
   }
-  .section-line { left: 18px; right: 18px; bottom: 14px; }
+  .section-line { left: 16px; right: 16px; bottom: 14px; }
   .sec-head { margin-bottom: 18px; flex-direction: column; gap: 4px; }
   .sec-head span { font-size: 11px; letter-spacing: 0.18em; }
 
-  /* Hero */
-  .page-kv { min-height: 100svh; padding: 0; }
-  .kv-fluted { width: 16%; }
+  /* Hero — dynamic Android viewport height & crisp readability */
+  .page-kv { min-height: 100svh; min-height: 100dvh; padding: 0; }
+  #kvBg0 { background-position: 62% center; }
+  .kv-scrim {
+    background:
+      linear-gradient(90deg, rgba(10,14,18,0.68) 0%, rgba(10,14,18,0.22) 56%, rgba(10,14,18,0.38) 100%),
+      linear-gradient(180deg, rgba(10,14,18,0.52) 0%, rgba(10,14,18,0.16) 34%, rgba(10,14,18,0.88) 100%);
+  }
+  .kv-fluted { width: 14%; }
   .kv-inner {
     min-height: 100svh;
-    padding: calc(var(--nav-h) + 20px) 18px 48px;
-    gap: 28px;
+    min-height: 100dvh;
+    padding: calc(var(--nav-h) + env(safe-area-inset-top) + 18px) max(16px, env(safe-area-inset-right)) calc(82px + env(safe-area-inset-bottom)) max(16px, env(safe-area-inset-left));
+    gap: 24px;
   }
-  .kv-top-tag { font-size: 10.5px; letter-spacing: 0.14em; padding: 5px 10px; }
+  .kv-top-tag { font-size: 10.5px; letter-spacing: 0.12em; padding: 5px 10px; }
   .kv-bottom {
     flex-direction: column-reverse;
     align-items: flex-start;
-    gap: 20px;
+    gap: 18px;
   }
-  .kv-right { align-items: flex-start; text-align: left; }
-  .kv-logo { width: 148px; }
-  .kv-wordmark-sub { font-size: 12px; letter-spacing: 0.24em; }
+  .kv-right { align-items: flex-start; text-align: left; width: 100%; }
+  .kv-logo { width: 142px; }
+  .kv-wordmark-sub { font-size: 12px; letter-spacing: 0.22em; }
   .kv-left { width: 100%; }
-  .kv-watermark { font-size: 2.8rem; margin-bottom: -10px; }
+  .kv-watermark { font-size: 2.7rem; margin-bottom: -10px; }
   .kv-tagline { font-size: 11.5px; letter-spacing: 0.14em; }
   .store-row { display: grid; grid-template-columns: repeat(2, 1fr); gap: 8px; }
-  .store-badge { min-width: 0; padding: 9px 12px; }
+  .store-badge { min-width: 0; padding: 10px 12px; min-height: 46px; }
   .store-badge:nth-child(3) { grid-column: 1 / -1; }
+
+  /* Android-friendly tap targets */
+  .char-arrow { width: 40px; height: 46px; }
+  .news-arrow { width: 38px; height: 44px; }
+  .cf-arrow { min-width: 44px; min-height: 40px; }
 
   /* Character (Visual-first reorder) */
   .char-dossier {
@@ -1924,7 +2029,7 @@ html, body {
   /* Footer */
   .home-footer {
     height: auto;
-    padding: 28px 18px 34px;
+    padding: 28px max(16px, env(safe-area-inset-right)) calc(34px + env(safe-area-inset-bottom)) max(16px, env(safe-area-inset-left));
     flex-direction: column;
     align-items: flex-start;
     gap: 18px;
@@ -1975,6 +2080,7 @@ html, body {
   .prts-aerial { object-fit: cover; }
   .prts-toggle-btn { font-size: 10px; padding: 4px 9px; }
   .prts-pin-label { font-size: 9.5px; padding: 2px 5px; }
+  .prts-touch-ctrls button { width: 40px; height: 40px; font-size: 18px; }
   .prts-touch-ctrls { display: flex; }
   .prts-card {
     position: static;
@@ -1996,4 +2102,88 @@ html, body {
   .cf-caption p { font-size: 11px; line-height: 1.4; }
   .cf-controls { margin-top: 12px; }
   .gal-grid, .gal-grid.cols-4 { grid-template-columns: 1fr; }
+}
+
+/* ---------- Small Android Portrait (360x800, 384x854, 412x915) ---------- */
+@media (max-width: 480px) {
+  .nav-brand img { height: 24px; }
+  .nav-brand span { font-size: 11px; letter-spacing: 0.08em; }
+  .nav-right { gap: 7px; }
+  .bgm-btn { padding: 0 8px; font-size: 10.5px; }
+
+  .pv-bar {
+    gap: 4px;
+    font-size: 12px;
+    letter-spacing: 0.08em;
+    max-width: 100%;
+    flex-wrap: nowrap;
+  }
+  .pv-btn {
+    padding: 6px 5px 8px;
+    min-width: 34px;
+    text-align: center;
+  }
+  .kv-logo { width: 126px; }
+  .kv-watermark { font-size: 2.3rem; }
+  .kv-top-tag { font-size: 9.5px; letter-spacing: 0.09em; }
+  .store-badge strong { font-size: 13px; }
+
+  .char-center { height: 325px; }
+  .char-img { max-height: 350px; }
+  .char-name { font-size: clamp(1.9rem, 7.2vw, 2.4rem); line-height: 1.08; }
+  .char-alias { font-size: 11px; }
+  .char-big-num { font-size: 72px; }
+
+  .prts-viewport { height: 400px; }
+  .prts-os-bar { padding: 7px 8px; font-size: 9px; letter-spacing: 0.07em; }
+  #prtsCanvasWrap,
+  .prts-aerial,
+  #prtsPinsLayer {
+    top: 66px;
+    height: calc(100% - 66px);
+  }
+  .prts-pin-label {
+    font-size: 8.5px;
+    padding: 2px 5px;
+    max-width: 104px;
+    white-space: normal;
+    text-align: center;
+    line-height: 1.15;
+    letter-spacing: 0.06em;
+  }
+  .prts-pin-label.hex-compact {
+    white-space: nowrap;
+    max-width: none;
+    font-size: 8px;
+    padding: 2px 4px;
+    letter-spacing: 0.05em;
+  }
+  .prts-pin-stem { height: 8px; }
+  .prts-pin-dot { width: 7px; height: 7px; }
+
+  .gal-tabs { gap: 14px; font-size: 12.5px; letter-spacing: 0.1em; }
+  .gal-tab { padding: 6px 2px 7px; min-height: 38px; white-space: nowrap; }
+
+  .arc-slide { width: 96%; grid-template-columns: 78px 1fr; padding: 10px; gap: 10px; }
+  .arc-slide img { width: 78px; height: 60px; }
+  .news-card-bar strong { font-size: 13.5px; }
+}
+
+/* ---------- Android Landscape Phone (e.g. 800x360) ---------- */
+@media (max-height: 520px) and (max-width: 1023px) {
+  .page-kv, .kv-inner { min-height: auto; }
+  .kv-inner {
+    padding-top: calc(var(--nav-h) + env(safe-area-inset-top) + 14px);
+    padding-bottom: 36px;
+    gap: 16px;
+  }
+  .kv-bottom {
+    flex-direction: row;
+    align-items: flex-end;
+    justify-content: space-between;
+  }
+  .kv-right { align-items: flex-end; text-align: right; width: auto; }
+  .kv-logo { width: 112px; }
+  .kv-watermark { font-size: 2rem; }
+  .store-row { display: flex; flex-wrap: wrap; }
 }

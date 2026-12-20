@@ -57,7 +57,11 @@
     homeWrap.style.transform = `translate3d(0, ${offsetY}px, 0)`;
   }
 
+  let lastWinW = window.innerWidth;
   window.addEventListener('resize', () => {
+    const newW = window.innerWidth;
+    if (!isDesktop() && newW === lastWinW) return; // ignore Chrome Android URL-bar height-only resize
+    lastWinW = newW;
     if (isDesktop()) {
       goToSection(curIdx);
     } else {
@@ -77,10 +81,19 @@
     setTimeout(() => { scrollLock = false; }, 680);
   }, { passive: true });
 
+  function syncBodyScrollLock() {
+    const hasOpenModal = !!document.querySelector('.ak-modal.open');
+    const hasOpenDrawer = !!(mobDrawer && mobDrawer.classList.contains('open'));
+    document.body.classList.toggle('no-scroll', !isDesktop() && (hasOpenModal || hasOpenDrawer));
+  }
+
   // Keyboard navigation
   window.addEventListener('keydown', (e) => {
     if (document.querySelector('.ak-modal.open')) {
-      if (e.key === 'Escape') document.querySelectorAll('.ak-modal.open').forEach(m => m.classList.remove('open'));
+      if (e.key === 'Escape') {
+        document.querySelectorAll('.ak-modal.open').forEach(m => m.classList.remove('open'));
+        syncBodyScrollLock();
+      }
       return;
     }
     if (e.key === 'Escape' && curIdx === 3 && window._resetPrtsMap) {
@@ -114,6 +127,7 @@
     mobBackdrop.classList.add('open');
     mobDrawer.setAttribute('aria-hidden', 'false');
     mobMenuBtn.setAttribute('aria-expanded', 'true');
+    syncBodyScrollLock();
   }
   function closeMobDrawer() {
     if (!mobDrawer) return;
@@ -121,6 +135,7 @@
     mobBackdrop.classList.remove('open');
     mobDrawer.setAttribute('aria-hidden', 'true');
     mobMenuBtn.setAttribute('aria-expanded', 'false');
+    syncBodyScrollLock();
   }
   if (mobMenuBtn) mobMenuBtn.addEventListener('click', openMobDrawer);
   if (mobCloseBtn) mobCloseBtn.addEventListener('click', closeMobDrawer);
@@ -172,6 +187,8 @@
       if (bg) bg.classList.toggle('active', i === curPv);
     });
     if (kvCaption) kvCaption.textContent = PV_CAPTIONS[curPv] || '';
+    const homeSec = document.getElementById('home');
+    if (homeSec) homeSec.classList.toggle('pv0-active', curPv === 0);
     if (triggerFlash && kvFlash) {
       kvFlash.classList.remove('run');
       void kvFlash.offsetWidth;
@@ -365,15 +382,16 @@
 
   // Roster Modal (MORE +)
   const rosterModal = document.getElementById('rosterModal');
-  document.getElementById('openRosterBtn').addEventListener('click', () => rosterModal.classList.add('open'));
-  document.getElementById('closeRoster').addEventListener('click', () => rosterModal.classList.remove('open'));
-  rosterModal.addEventListener('click', (e) => { if (e.target === rosterModal) rosterModal.classList.remove('open'); });
+  document.getElementById('openRosterBtn').addEventListener('click', () => { rosterModal.classList.add('open'); syncBodyScrollLock(); });
+  document.getElementById('closeRoster').addEventListener('click', () => { rosterModal.classList.remove('open'); syncBodyScrollLock(); });
+  rosterModal.addEventListener('click', (e) => { if (e.target === rosterModal) { rosterModal.classList.remove('open'); syncBodyScrollLock(); } });
   document.querySelectorAll('.roster-card[data-pick]').forEach(card => {
     card.addEventListener('click', () => {
       const idx = CHAR_ORDER.indexOf(card.dataset.pick);
       if (idx >= 0) slideToCharacter(idx, idx > curCharIdx ? 1 : -1, true);
       resetCharTimer();
       rosterModal.classList.remove('open');
+      syncBodyScrollLock();
     });
   });
 
@@ -425,7 +443,6 @@
     latest: [
       { t: '[RA MẮT] Hai Mặt Một Thân — 02/02/2027 · 08:00–17:00 (FPT Polytechnic)', d: '02/02/2027', s: 0 },
       { t: 'Khôi phục mái ngói Cổng Làng, vân gỗ lim Nhà Phú Hộ & tán Cây Đa xanh', d: '12/20/2026', s: 2 },
-      { t: 'Cập nhật 3 PV đơn nhân vật Liên 2K (Hồ Nước, Cổng Làng, Nhà Phú Hộ)', d: '12/20/2026', s: 1 },
       { t: 'Hồ sơ nhân vật tự lướt ngang & chuyển sang mặc định Oán Niệm', d: '12/20/2026', s: 4 },
       { t: 'Công bố hồ sơ chính thức nhân vật Minh (Thầy thuốc trẻ)', d: '12/20/2026', s: 5 }
     ],
@@ -534,6 +551,7 @@
     document.getElementById('readerImg').src = img;
     document.getElementById('readerBody').innerHTML = paragraphs.map(p => `<p>${p}</p>`).join('');
     readerModal.classList.add('open');
+    syncBodyScrollLock();
   }
   document.getElementById('newsFeatOpen').addEventListener('click', () => {
     const s = NEWS_SLIDES[curNewsSlide];
@@ -547,37 +565,42 @@
       'Nhóm thực hiện: Đinh Trần Hồng Anh, Nguyễn Thị Anh, Nguyễn Mai Giang.'
     ]);
   });
-  document.getElementById('closeReader').addEventListener('click', () => readerModal.classList.remove('open'));
-  readerModal.addEventListener('click', (e) => { if (e.target === readerModal) readerModal.classList.remove('open'); });
+  document.getElementById('closeReader').addEventListener('click', () => { readerModal.classList.remove('open'); syncBodyScrollLock(); });
+  readerModal.addEventListener('click', (e) => { if (e.target === readerModal) { readerModal.classList.remove('open'); syncBodyScrollLock(); } });
 
   /* ---------- 6. DISCOVER — PRTS 3D HEXAGONAL MAP ENGINE (ZERO-CDN, 60FPS) ---------- */
   const MAP_NODES = [
     {
       id: 'phuho', q: -2, r: -2, h: 2.4, col: '#c95c48',
+      short: '01 · PHÚ HỘ',
       code: 'NODE // 01 · NHÀ PHÚ HỘ',
       title: 'NHÀ PHÚ HỘ',
       desc: 'Quần thể nhà ngói đỏ, cột gỗ lim cổ và tường vôi bao quanh — nơi Liên từng làm người hầu và là nơi tội ác khởi nguồn. Cất giấu thư từ và chứng cứ bị che giấu.'
     },
     {
       id: 'sandinh', q: 2, r: -2, h: 3.2, col: '#1f6f36',
+      short: '02 · ĐÌNH·ĐA',
       code: 'NODE // 02 · SÂN ĐÌNH & CÂY ĐA',
       title: 'SÂN ĐÌNH & CÂY ĐA',
       desc: 'Sân đình cổ cùng gốc cây đa tán xanh rậm rạp ở góc đông bắc làng — chứng nhân câm lặng của cả cộng đồng trước tiếng kêu cứu của Liên.'
     },
     {
       id: 'honuoc', q: 0, r: 0, h: 1.2, col: '#22b8ee',
+      short: '03 · HỒ',
       code: 'NODE // 03 · HỒ NƯỚC',
       title: 'HỒ NƯỚC',
       desc: 'Cụm hồ đá hình số 8 bắc qua cây cầu gỗ phủ sương ngay trung tâm làng — gắn liền với chiếc cọc chạc đôi và bi kịch dìm nước của Liên.'
     },
     {
       id: 'conglang', q: 0, r: 3, h: 2.5, col: '#d47c3c',
+      short: '04 · CỔNG',
       code: 'NODE // 04 · CỔNG LÀNG',
       title: 'CỔNG LÀNG',
       desc: 'Cổng làng mái ngói đỏ rêu phong án ngữ lối vào phía nam giữa màn sương đặc — ranh giới giữa thế giới bên ngoài và ngôi làng bị nguyền rủa.'
     },
     {
       id: 'nhadan', q: -2, r: 2, h: 1.7, col: '#9a8255',
+      short: '05 · DÂN',
       code: 'NODE // 05 · NHÀ CÔ GÁI & NHÀ DÂN',
       title: 'NHÀ CÔ GÁI & NHÀ DÂN',
       desc: 'Những mái nhà tranh vách đất đơn sơ của Liên và dân làng Bắc Bộ đầu thế kỷ XX nằm trải đều hai cánh tây nam và đông nam quanh cổng làng.'
@@ -652,15 +675,33 @@
       tiltX = Math.max(0.35, Math.min(1.15, tiltX + (e.clientY - lastY) * 0.005));
       lastX = e.clientX; lastY = e.clientY;
     });
-    // Single-finger touch drag rotate for mobile
+    // Single-finger touch drag rotate + two-finger pinch-to-zoom for Android
+    let pinchDist = null;
     wrap.addEventListener('touchstart', (e) => {
       if (e.touches.length === 1) {
         dragging = true;
+        pinchDist = null;
         lastX = e.touches[0].clientX;
         lastY = e.touches[0].clientY;
+      } else if (e.touches.length === 2) {
+        dragging = false;
+        const dx = e.touches[0].clientX - e.touches[1].clientX;
+        const dy = e.touches[0].clientY - e.touches[1].clientY;
+        pinchDist = Math.hypot(dx, dy);
       }
     }, { passive: true });
     wrap.addEventListener('touchmove', (e) => {
+      if (e.touches.length === 2 && pinchDist !== null) {
+        e.preventDefault();
+        const dx = e.touches[0].clientX - e.touches[1].clientX;
+        const dy = e.touches[0].clientY - e.touches[1].clientY;
+        const newDist = Math.hypot(dx, dy);
+        if (pinchDist > 10) {
+          zoom = Math.max(0.65, Math.min(1.45, zoom * (newDist / pinchDist)));
+        }
+        pinchDist = newDist;
+        return;
+      }
       if (!dragging || e.touches.length !== 1) return;
       e.preventDefault();
       const tx = e.touches[0].clientX;
@@ -669,7 +710,11 @@
       tiltX = Math.max(0.35, Math.min(1.15, tiltX + (ty - lastY) * 0.006));
       lastX = tx; lastY = ty;
     }, { passive: false });
-    wrap.addEventListener('touchend', () => { dragging = false; });
+    wrap.addEventListener('touchend', (e) => {
+      if (e.touches.length < 2) pinchDist = null;
+      if (e.touches.length === 0) dragging = false;
+    });
+    wrap.addEventListener('touchcancel', () => { dragging = false; pinchDist = null; });
     wrap.addEventListener('wheel', (e) => {
       e.preventDefault();
       zoom = Math.max(0.68, Math.min(1.45, zoom - e.deltaY * 0.0008));
@@ -703,7 +748,29 @@
       return `rgb(${r},${g},${b})`;
     }
 
+    let mapVisible = true;
+    let mapRaf = null;
+    const discoverSec = document.getElementById('discover');
+    function scheduleMapFrame() {
+      if (mapRaf !== null) return;
+      mapRaf = requestAnimationFrame(() => {
+        mapRaf = null;
+        renderFrame();
+      });
+    }
+    if (discoverSec && 'IntersectionObserver' in window) {
+      const mapObs = new IntersectionObserver((entries) => {
+        const wasHidden = !mapVisible;
+        mapVisible = entries.some(en => en.isIntersecting);
+        if (mapVisible && wasHidden) scheduleMapFrame();
+      }, { rootMargin: '120px 0px' });
+      mapObs.observe(discoverSec);
+    }
+
     function renderFrame() {
+      if (!mapVisible && !isDesktop()) {
+        return; // paused offscreen; IntersectionObserver wakes it smoothly
+      }
       const dpr = Math.min(window.devicePixelRatio || 1, 2);
       const w = wrap.clientWidth || 960;
       const h = wrap.clientHeight || 520;
@@ -714,10 +781,11 @@
       ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
       ctx.clearRect(0, 0, w, h);
 
-      // Subtle HUD concentric radar rings (centered on mobile with extra top clearance)
+      // Subtle HUD concentric radar rings (centered on mobile with extra separation for pins)
       const isMobMap = w < 768;
+      const isNarrowMob = w < 440;
       const cx = isMobMap ? w * 0.50 : w * 0.54;
-      const cy = isMobMap ? h * 0.66 : h * 0.60;
+      const cy = isMobMap ? h * 0.56 : h * 0.60;
       ctx.strokeStyle = 'rgba(34, 184, 238, 0.10)';
       ctx.lineWidth = 1;
       [120, 210, 300].forEach(rad => {
@@ -730,7 +798,10 @@
 
       const hexSz = 36;
       const elevPx = 22;
-      const scale = zoom * (isMobMap ? Math.min(w / 580, h / 430) : Math.min(w / 760, h / 460));
+      const baseScale = isNarrowMob
+        ? Math.min(w / 620, h / 450)
+        : (isMobMap ? Math.min(w / 580, h / 430) : Math.min(w / 760, h / 460));
+      const scale = zoom * baseScale;
 
       // Depth-sort tiles back-to-front
       const sorted = tiles.map(t => {
@@ -785,23 +856,32 @@
         ctx.lineWidth = t.nodeId ? 1.4 : 0.8;
         ctx.stroke();
 
-        // Update HTML projected pin
+        // Update HTML projected pin (compact tags on narrow Android 3D hex mode)
         if (t.nodeId && pinEls[t.nodeId]) {
+          const pinEl = pinEls[t.nodeId];
+          const lblEl = pinEl.querySelector('.prts-pin-label');
+          const nodeMeta = MAP_NODES.find(x => x.id === t.nodeId);
+          const useCompactHex = isNarrowMob && !showAerial;
+          if (lblEl && nodeMeta) {
+            const wantText = useCompactHex ? nodeMeta.short : nodeMeta.title;
+            if (lblEl.textContent !== wantText) lblEl.textContent = wantText;
+            lblEl.classList.toggle('hex-compact', useCompactHex);
+          }
           if (showAerial) {
             const ac = aerialCoords[t.nodeId];
-            pinEls[t.nodeId].style.left = (ac[0] * 100) + '%';
-            pinEls[t.nodeId].style.top = (ac[1] * 100) + '%';
+            pinEl.style.left = (ac[0] * 100) + '%';
+            pinEl.style.top = (ac[1] * 100) + '%';
           } else {
             const tip = project(t.pos.x, t.h * elevPx + 8, t.pos.z, cx, cy, scale);
-            pinEls[t.nodeId].style.left = tip.x + 'px';
-            pinEls[t.nodeId].style.top = tip.y + 'px';
+            pinEl.style.left = tip.x + 'px';
+            pinEl.style.top = tip.y + 'px';
           }
         }
       });
 
-      requestAnimationFrame(renderFrame);
+      scheduleMapFrame();
     }
-    requestAnimationFrame(renderFrame);
+    scheduleMapFrame();
   })();
 
   // Toggle 3D PRTS Hex vs Twilight Aerial Render
@@ -984,6 +1064,7 @@
         document.getElementById('lbTitle').textContent = card.dataset.title;
         document.getElementById('lbDl').href = card.dataset.img;
         document.getElementById('lightboxModal').classList.add('open');
+        syncBodyScrollLock();
       });
     });
   }
@@ -994,9 +1075,9 @@
       renderGallery(t.dataset.gtab);
     });
   });
-  document.getElementById('closeLightbox').addEventListener('click', () => document.getElementById('lightboxModal').classList.remove('open'));
+  document.getElementById('closeLightbox').addEventListener('click', () => { document.getElementById('lightboxModal').classList.remove('open'); syncBodyScrollLock(); });
   document.getElementById('lightboxModal').addEventListener('click', (e) => {
-    if (e.target.id === 'lightboxModal') document.getElementById('lightboxModal').classList.remove('open');
+    if (e.target.id === 'lightboxModal') { document.getElementById('lightboxModal').classList.remove('open'); syncBodyScrollLock(); }
   });
 
   /* ---------- 10. ORIGINAL FOLKLORE × ARKNIGHTS OST (SEAMLESS LOOP + FADE) ---------- */
