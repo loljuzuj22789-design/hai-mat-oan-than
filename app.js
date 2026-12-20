@@ -145,8 +145,8 @@
 
   /* ---------- 3. HERO 5-PV AUTO-TRANSITION + FLASH WIPE ---------- */
   const PV_CAPTIONS = [
-    'PV 001 // LIÊN — BÊN GIẾNG ĐÔI & CẦU GỖ TRONG SƯƠNG',
-    'PV 002 // LIÊN — TRƯỚC CỔNG CHÙA ĐÊM HOÀNG HÔN',
+    'PV 001 // LIÊN — BÊN HỒ NƯỚC & CẦU GỖ TRONG SƯƠNG',
+    'PV 002 // LIÊN — TRƯỚC CỔNG LÀNG ĐÊM HOÀNG HÔN',
     'PV 003 // LIÊN — TƯỜNG VÔI & MÁI NGÓI NHÀ PHÚ HỘ',
     'PV 004 // LIÊN — ÁNH MẮT OÁN NIỆM HAI ĐẦU',
     'PV 005 // SONG HÀNH — MINH & LIÊN GIỮA SƯƠNG MÙ'
@@ -353,22 +353,32 @@
   /* ---------- 5. NEWS SECTION (HORIZONTAL SLIDE TRACK + AUTO-ADVANCE) ---------- */
   const NEWS_SLIDES = [
     {
+      tag: 'OFFICIAL LAUNCH // 02.02.2027',
+      title: '[RA MẮT] CHÍNH THỨC RA MẮT HAI MẶT MỘT THÂN — 02.02.2027 (08:00–17:00)',
+      img: 'assets/promo_banner.jpg',
+      body: [
+        'Sự kiện ra mắt chính thức đồ án game kinh dị dân gian Bắc Bộ HAI MẶT MỘT THÂN diễn ra từ 08:00 đến 17:00 ngày 02/02/2027 tại FPT Polytechnic.',
+        'Bộ ấn phẩm truyền thông chính thức (Poster, Banner, Standee) đã được cập nhật trong mục GALLERY → ẤN PHẨM.',
+        'Nhóm thực hiện: Đinh Trần Hồng Anh · Nguyễn Thị Anh · Nguyễn Mai Giang.'
+      ]
+    },
+    {
       tag: 'ARCHIVE // 01',
-      title: '[PV MỚI] LIÊN — BÊN GIẾNG ĐÔI & CẦU GỖ TRONG SƯƠNG',
+      title: '[PV MỚI] LIÊN — BÊN HỒ NƯỚC & CẦU GỖ TRONG SƯƠNG',
       img: 'assets/V5_PV_Nu_GiengDoi.png',
-      body: ['Góc quay đơn nhân vật mới đưa Liên đứng sát cụm giếng đá đôi và cây cầu gỗ sáng ánh đèn ấm.', 'Sương mù xanh xám tạo tương phản mạnh giữa khao khát sống và oán niệm ngàn năm.']
+      body: ['Góc quay đơn nhân vật mới đưa Liên đứng sát cụm hồ nước đá hình số 8 và cây cầu gỗ sáng ánh đèn ấm.', 'Sương mù xanh xám tạo tương phản mạnh giữa khao khát sống và oán niệm ngàn năm.']
     },
     {
       tag: 'ARCHIVE // 02',
-      title: '[PV MỚI] LIÊN — TRƯỚC CỔNG CHÙA ĐÊM HOÀNG HÔN',
+      title: '[PV MỚI] LIÊN — TRƯỚC CỔNG LÀNG ĐÊM HOÀNG HÔN',
       img: 'assets/V5_PV_Nu_CongChua.png',
-      body: ['Cổng chùa rêu phong loé ánh đèn vàng phía sau bóng dáng hai đầu tái nhợt của Liên.', 'Toàn bộ cảnh quay được render 2K Arnold kết hợp khử nhiễu Intel OIDN.']
+      body: ['Cổng làng mái ngói đỏ rêu phong (đã khôi phục hoàn chỉnh) loé ánh đèn vàng phía sau bóng dáng hai đầu tái nhợt của Liên.', 'Toàn bộ cảnh quay được render 2K Arnold kết hợp khử nhiễu Intel OIDN.']
     },
     {
       tag: 'ARCHIVE // 03',
       title: '[PV MỚI] LIÊN — TƯỜNG VÔI & MÁI NGÓI NHÀ PHÚ HỘ',
       img: 'assets/V5_PV_Nu_PhuHo.png',
-      body: ['Nơi bi kịch bắt đầu — tường vôi vàng ấm tương phản sắc lạnh của viền sáng Rhodes Cyan.', 'Không chỉ kẻ gây tội ác mới đáng sợ, sự im lặng của cộng đồng mới là điều kinh hoàng nhất.']
+      body: ['Nơi bi kịch bắt đầu — tường vôi vàng ấm cùng gỗ lim đỏ sẫm tương phản sắc lạnh của viền sáng Rhodes Cyan.', 'Không chỉ kẻ gây tội ác mới đáng sợ, sự im lặng của cộng đồng mới là điều kinh hoàng nhất.']
     },
     {
       tag: 'ARCHIVE // 04',
@@ -386,21 +396,21 @@
 
   const NEWS_CATS = {
     latest: [
-      { t: 'Ra mắt 3 PV đơn nhân vật Liên 2K mới (Giếng Đôi, Cổng Chùa, Nhà Phú Hộ)', d: '12/20/2026', s: 0 },
-      { t: 'Hồ sơ nhân vật tự lướt ngang & chuyển sang mặc định Oán Niệm', d: '12/20/2026', s: 3 },
-      { t: 'Công bố hồ sơ chính thức nhân vật Minh (Thầy thuốc trẻ)', d: '12/20/2026', s: 4 },
-      { t: 'Khảo sát 5 trụ cột gameplay góc nhìn thứ nhất không thiên chiến đấu', d: '12/19/2026', s: 1 },
-      { t: 'Ra mắt logo chính thức HAI MẶT – OÁN THÂN', d: '12/19/2026', s: 2 }
+      { t: '[RA MẮT] Hai Mặt Một Thân — 02/02/2027 · 08:00–17:00 (FPT Polytechnic)', d: '02/02/2027', s: 0 },
+      { t: 'Khôi phục mái ngói Cổng Làng, vân gỗ lim Nhà Phú Hộ & tán Cây Đa xanh', d: '12/20/2026', s: 2 },
+      { t: 'Cập nhật 3 PV đơn nhân vật Liên 2K (Hồ Nước, Cổng Làng, Nhà Phú Hộ)', d: '12/20/2026', s: 1 },
+      { t: 'Hồ sơ nhân vật tự lướt ngang & chuyển sang mặc định Oán Niệm', d: '12/20/2026', s: 4 },
+      { t: 'Công bố hồ sơ chính thức nhân vật Minh (Thầy thuốc trẻ)', d: '12/20/2026', s: 5 }
     ],
     event: [
-      { t: 'Đêm mở hồ sơ Cổng Chùa: Giải mã những lá thư chưa gửi', d: '12/18/2026', s: 1 },
-      { t: 'Sự kiện môi trường: Tìm di vật hoa sen bên Giếng Đôi', d: '12/17/2026', s: 0 },
-      { t: 'Ghi chép thực địa Nhà Phú Hộ đầu thế kỷ XX', d: '12/15/2026', s: 2 }
+      { t: 'Sự kiện ra mắt chính thức tại FPT Polytechnic (02.02.2027)', d: '02/02/2027', s: 0 },
+      { t: 'Đêm mở hồ sơ Cổng Làng: Giải mã những lá thư chưa gửi', d: '12/18/2026', s: 2 },
+      { t: 'Sự kiện môi trường: Tìm di vật hoa sen bên Hồ Nước', d: '12/17/2026', s: 1 }
     ],
     lore: [
-      { t: 'Ý nghĩa biểu tượng hai chiếc đầu: Khao khát sống & Oán hận', d: '12/14/2026', s: 3 },
-      { t: 'Chủ đề xã hội: Phản ánh định kiến & sự im lặng đổ lỗi nạn nhân', d: '12/12/2026', s: 2 },
-      { t: 'Hành trình từ Thăng Long về làng ven hồ của Minh', d: '12/10/2026', s: 4 }
+      { t: 'Ý nghĩa biểu tượng hai chiếc đầu: Khao khát sống & Oán hận', d: '12/14/2026', s: 4 },
+      { t: 'Chủ đề xã hội: Phản ánh định kiến & sự im lặng đổ lỗi nạn nhân', d: '12/12/2026', s: 3 },
+      { t: 'Hành trình từ Thăng Long về làng ven hồ của Minh', d: '12/10/2026', s: 5 }
     ]
   };
 
@@ -516,28 +526,34 @@
   /* ---------- 6. DISCOVER — PRTS 3D HEXAGONAL MAP ENGINE (ZERO-CDN, 60FPS) ---------- */
   const MAP_NODES = [
     {
-      id: 'phuho', q: -2, r: -1, h: 2.2, col: '#c95c48',
+      id: 'phuho', q: -2, r: -2, h: 2.4, col: '#c95c48',
       code: 'NODE // 01 · NHÀ PHÚ HỘ',
       title: 'NHÀ PHÚ HỘ',
-      desc: 'Quần thể nhà ngói đỏ cổ với tường vôi bao quanh — nơi Liên từng làm người hầu và là nơi tội ác xảy ra. Chứa nhiều thư từ và chứng cứ bị che giấu.'
+      desc: 'Quần thể nhà ngói đỏ, cột gỗ lim cổ và tường vôi bao quanh — nơi Liên từng làm người hầu và là nơi tội ác khởi nguồn. Cất giấu thư từ và chứng cứ bị che giấu.'
     },
     {
-      id: 'congchua', q: 1, r: -2, h: 2.6, col: '#d49a4c',
-      code: 'NODE // 02 · CỔNG CHÙA',
-      title: 'CỔNG CHÙA CỔ',
-      desc: 'Cổng tam quan rêu phong giữa màn sương đặc. Ánh đèn lồng ấm tương phản lạnh lẽo với bóng tối bao trùm con đường đất Bắc Bộ.'
+      id: 'sandinh', q: 2, r: -2, h: 3.2, col: '#1f6f36',
+      code: 'NODE // 02 · SÂN ĐÌNH & CÂY ĐA',
+      title: 'SÂN ĐÌNH & CÂY ĐA',
+      desc: 'Sân đình cổ cùng gốc cây đa tán xanh rậm rạp ở góc đông bắc làng — chứng nhân câm lặng của cả cộng đồng trước tiếng kêu cứu của Liên.'
     },
     {
-      id: 'gieng', q: 0, r: 1, h: 1.4, col: '#22b8ee',
-      code: 'NODE // 03 · GIẾNG ĐÔI & CẦU GỖ',
-      title: 'GIẾNG ĐÔI VEN HỒ',
-      desc: 'Cụm giếng đôi hình số 8 gắn liền với chiếc cọc chạc đôi và bi kịch dìm nước. Nơi oan hồn hai đầu thường xuất hiện khi sương xuống.'
+      id: 'honuoc', q: 0, r: 0, h: 1.2, col: '#22b8ee',
+      code: 'NODE // 03 · HỒ NƯỚC',
+      title: 'HỒ NƯỚC',
+      desc: 'Cụm hồ đá hình số 8 bắc qua cây cầu gỗ phủ sương ngay trung tâm làng — gắn liền với chiếc cọc chạc đôi và bi kịch dìm nước của Liên.'
     },
     {
-      id: 'cayda', q: 2, r: 1, h: 3.1, col: '#4a7c66',
-      code: 'NODE // 04 · CÂY ĐA CỔ THỤ',
-      title: 'CÂY ĐA CỔ THỤ',
-      desc: 'Gốc đa già án ngữ rìa làng, lưu giữ ký ức về sự im lặng của cả cộng đồng trước tiếng kêu cứu của Liên.'
+      id: 'conglang', q: 0, r: 3, h: 2.5, col: '#d47c3c',
+      code: 'NODE // 04 · CỔNG LÀNG',
+      title: 'CỔNG LÀNG',
+      desc: 'Cổng làng mái ngói đỏ rêu phong án ngữ lối vào phía nam giữa màn sương đặc — ranh giới giữa thế giới bên ngoài và ngôi làng bị nguyền rủa.'
+    },
+    {
+      id: 'nhadan', q: -2, r: 2, h: 1.7, col: '#9a8255',
+      code: 'NODE // 05 · NHÀ CÔ GÁI & NHÀ DÂN',
+      title: 'NHÀ CÔ GÁI & NHÀ DÂN',
+      desc: 'Những mái nhà tranh vách đất đơn sơ của Liên và dân làng Bắc Bộ đầu thế kỷ XX nằm trải đều hai cánh tây nam và đông nam quanh cổng làng.'
     }
   ];
 
@@ -568,11 +584,12 @@
       for (let r = -radius; r <= radius; r++) {
         if (Math.abs(q + r) <= radius) {
           const special = MAP_NODES.find(n => n.q === q && n.r === r);
+          const isWingCottage = (q === 2 && r === 2);
           const dist = Math.max(Math.abs(q), Math.abs(r), Math.abs(q + r));
-          const h = special ? special.h : Math.max(0.45, 1.5 - dist * 0.22 + (Math.sin(q * 2.1 + r * 1.4) * 0.25));
+          const h = special ? special.h : (isWingCottage ? 1.55 : Math.max(0.45, 1.5 - dist * 0.22 + (Math.sin(q * 2.1 + r * 1.4) * 0.25)));
           tiles.push({
             q, r, h,
-            col: special ? special.col : (dist === radius ? '#1f2b36' : (q + r) % 2 === 0 ? '#2b3b49' : '#324554'),
+            col: special ? special.col : (isWingCottage ? '#87724c' : (dist === radius ? '#1f2b36' : (q + r) % 2 === 0 ? '#2b3b49' : '#324554')),
             topHi: special ? '#ffffff' : 'rgba(130, 178, 204, 0.22)',
             nodeId: special ? special.id : null
           });
@@ -592,13 +609,13 @@
       pinEls[n.id] = el;
     });
 
-    let rotY = 0.62;
-    let tiltX = 0.64;
+    let rotY = 0.08;
+    let tiltX = 0.66;
     let zoom = 0.88;
     let dragging = false;
     let lastX = 0, lastY = 0;
 
-    window._resetPrtsMap = () => { rotY = 0.62; tiltX = 0.64; zoom = 0.88; };
+    window._resetPrtsMap = () => { rotY = 0.08; tiltX = 0.66; zoom = 0.88; };
 
     wrap.addEventListener('mousedown', (e) => { dragging = true; lastX = e.clientX; lastY = e.clientY; });
     window.addEventListener('mouseup', () => { dragging = false; });
@@ -697,10 +714,11 @@
 
       const showAerial = document.getElementById('prtsAerial').classList.contains('show');
       const aerialCoords = {
-        phuho: [0.37, 0.30],
-        congchua: [0.22, 0.44],
-        gieng: [0.63, 0.62],
-        cayda: [0.86, 0.34]
+        phuho: [0.30, 0.34],
+        sandinh: [0.64, 0.25],
+        honuoc: [0.59, 0.44],
+        conglang: [0.56, 0.77],
+        nhadan: [0.75, 0.66]
       };
 
       sorted.forEach(t => {
@@ -779,7 +797,7 @@
     { num: '01', title: 'KHÁM PHÁ (EXPLORATION)', desc: 'Di chuyển trong ngôi làng phủ sương, tìm manh mối, đồ vật và ký ức bị chôn giấu.', img: 'assets/V5_01_Hero_CongChua.png' },
     { num: '02', title: 'SINH TỒN & LẨN TRỐN', desc: 'Không tập trung chiến đấu — né tránh oan hồn hai đầu và tìm nơi ẩn nấp để sống sót.', img: 'assets/V5_03_Spotlight_Nu_GiengDoi.png' },
     { num: '03', title: 'GIẢI ĐỐ (PUZZLE SOLVING)', desc: 'Giải mã bí mật, khôi phục sự thật về cái chết của Liên qua vật phẩm và dấu vết.', img: 'assets/V5_04_Spotlight_Nam_PhuHo.png' },
-    { num: '04', title: 'KỂ CHUYỆN QUA MÔI TRƯỜNG', desc: 'Tìm hiểu bi kịch của Liên qua thư từ, di vật, nhà phú hộ, giếng đôi và đình làng.', img: 'assets/V5_02_Hero_NhaPhuHo.png' },
+    { num: '04', title: 'KỂ CHUYỆN QUA MÔI TRƯỜNG', desc: 'Tìm hiểu bi kịch của Liên qua thư từ, di vật, nhà phú hộ, hồ nước và sân đình.', img: 'assets/V5_02_Hero_NhaPhuHo.png' },
     { num: '05', title: 'KINH DỊ TÂM LÝ', desc: 'Dùng âm thanh, bóng tối, ảo giác và hình ảnh méo mó tạo cảm giác bất an, ám ảnh.', img: 'assets/V5_05_Env_BridgeWell.png' }
   ];
   let cfIdx = 0;
@@ -904,23 +922,28 @@
   document.getElementById('readStoryBtn').addEventListener('click', openFullStory);
   document.getElementById('comicSideMore').addEventListener('click', openFullStory);
 
-  /* ---------- 9. GALLERY & LIGHTBOX (9 FINAL 2K RENDERS) ---------- */
+  /* ---------- 9. GALLERY & LIGHTBOX (9 FINAL 2K RENDERS + 3 PROMO ASSETS) ---------- */
   const GALLERY = [
-    { tag: 'char', title: 'PV 001 // LIÊN — BÊN GIẾNG ĐÔI & CẦU GỖ', spec: '35MM', img: 'assets/V5_PV_Nu_GiengDoi.png' },
-    { tag: 'char', title: 'PV 002 // LIÊN — TRƯỚC CỔNG CHÙA ĐÊM SƯƠNG', spec: '38MM', img: 'assets/V5_PV_Nu_CongChua.png' },
+    { tag: 'char', title: 'PV 001 // LIÊN — BÊN HỒ NƯỚC & CẦU GỖ', spec: '35MM', img: 'assets/V5_PV_Nu_GiengDoi.png' },
+    { tag: 'char', title: 'PV 002 // LIÊN — TRƯỚC CỔNG LÀNG ĐÊM SƯƠNG', spec: '38MM', img: 'assets/V5_PV_Nu_CongChua.png' },
     { tag: 'char', title: 'PV 003 // LIÊN — TRƯỚC NHÀ PHÚ HỘ', spec: '40MM', img: 'assets/V5_PV_Nu_PhuHo.png' },
     { tag: 'char', title: 'SPOTLIGHT // LIÊN — OÁN HỒN HAI ĐẦU', spec: '75MM', img: 'assets/V5_03_Spotlight_Nu_GiengDoi.png' },
     { tag: 'char', title: 'SPOTLIGHT // MINH — THẦY THUỐC TRẺ', spec: '75MM', img: 'assets/V5_04_Spotlight_Nam_PhuHo.png' },
-    { tag: 'wall', title: 'HERO // CỔNG CHÙA SONG HÀNH (35MM DOF)', spec: '35MM', img: 'assets/V5_01_Hero_CongChua.png' },
+    { tag: 'wall', title: 'HERO // CỔNG LÀNG SONG HÀNH (35MM DOF)', spec: '35MM', img: 'assets/V5_01_Hero_CongChua.png' },
     { tag: 'wall', title: 'HERO // NHÀ PHÚ HỘ HOÀNG HÔN (38MM DOF)', spec: '38MM', img: 'assets/V5_02_Hero_NhaPhuHo.png' },
-    { tag: 'wall', title: 'ENV // GIẾNG ĐÔI & CẦU GỖ TRONG SƯƠNG', spec: '32MM', img: 'assets/V5_05_Env_BridgeWell.png' },
-    { tag: 'wall', title: 'DISCOVER // TOÀN CẢNH LÀNG BẮC BỘ', spec: 'TILT-SHIFT', img: 'assets/V5_06_Discover_TwilightMap.png' }
+    { tag: 'wall', title: 'ENV // HỒ NƯỚC & CẦU GỖ TRONG SƯƠNG', spec: '32MM', img: 'assets/V5_05_Env_BridgeWell.png' },
+    { tag: 'wall', title: 'DISCOVER // TOÀN CẢNH LÀNG BẮC BỘ', spec: 'TILT-SHIFT', img: 'assets/V5_06_Discover_TwilightMap.png' },
+    { tag: 'promo', title: 'BANNER RA MẮT // 02.02.2027 · 08:00–17:00', spec: 'BANNER', img: 'assets/promo_banner.jpg', promo: true },
+    { tag: 'promo', title: 'POSTER CHÍNH THỨC // HAI MẶT MỘT THÂN', spec: 'POSTER', img: 'assets/promo_poster.jpg', promo: true },
+    { tag: 'promo', title: 'STANDEE SỰ KIỆN // FPT POLYTECHNIC', spec: 'STANDEE', img: 'assets/promo_standee.jpg', promo: true }
   ];
   const galGrid = document.getElementById('galGrid');
   function renderGallery(filter) {
-    const list = filter === 'all' ? GALLERY : GALLERY.filter(g => g.tag === 'char');
+    const list = filter === 'all'
+      ? GALLERY.filter(g => g.tag !== 'promo')
+      : GALLERY.filter(g => g.tag === filter);
     galGrid.innerHTML = list.map(g => `
-      <div class="gal-card" data-img="${g.img}" data-title="${g.title}">
+      <div class="gal-card${g.promo ? ' promo-card' : ''}" data-img="${g.img}" data-title="${g.title}">
         <img src="${g.img}" alt="${g.title}" />
         <div class="gal-cap"><span>${g.title}</span><span>${g.spec}</span></div>
       </div>

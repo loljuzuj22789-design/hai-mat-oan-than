@@ -1459,6 +1459,13 @@ html, body {
   box-shadow: 7px 7px 0 var(--ak-cyan);
 }
 .gal-card img { width: 100%; aspect-ratio: 16 / 9; object-fit: cover; display: block; }
+.gal-card.promo-card { background: #0d1217; }
+.gal-card.promo-card img {
+  object-fit: contain;
+  aspect-ratio: 4 / 3;
+  background: radial-gradient(circle at center, #1c242c 0%, #0b0f14 100%);
+  padding: 8px;
+}
 .gal-cap {
   padding: 8px 12px;
   display: flex;
@@ -1928,20 +1935,38 @@ html, body {
   }
   .prts-viewport {
     position: relative;
-    height: 340px;
+    height: 416px;
     width: 100%;
     overflow: hidden;
   }
   .prts-os-bar {
-    top: 8px; left: 8px; right: 8px;
-    padding: 6px 10px;
-    font-size: 10px;
-    letter-spacing: 0.12em;
+    top: 0; left: 0; right: 0;
+    padding: 8px 10px;
+    font-size: 9.5px;
+    letter-spacing: 0.1em;
     flex-wrap: wrap;
     gap: 6px;
+    border-left: none;
+    border-right: none;
+    border-top: none;
+    border-bottom: 1px solid rgba(34, 184, 238, 0.3);
+    background: rgba(12, 16, 20, 0.96);
   }
-  .prts-toggle-btn { font-size: 10.5px; padding: 4px 9px; }
-  .prts-pin-label { font-size: 10px; padding: 2px 6px; }
+  #prtsCanvasWrap,
+  .prts-aerial,
+  #prtsPinsLayer {
+    position: absolute;
+    top: 68px;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    height: calc(100% - 68px);
+    width: 100%;
+  }
+  #prtsPinsLayer { pointer-events: none; z-index: 7; }
+  .prts-aerial { object-fit: cover; }
+  .prts-toggle-btn { font-size: 10px; padding: 4px 9px; }
+  .prts-pin-label { font-size: 9.5px; padding: 2px 5px; }
   .prts-touch-ctrls { display: flex; }
   .prts-card {
     position: static;
