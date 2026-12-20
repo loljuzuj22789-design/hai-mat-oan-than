@@ -143,18 +143,54 @@
   }, { threshold: 0.35 });
   pages.forEach(p => mobObserver.observe(p));
 
-  /* ---------- 3. HERO PV 001 / PV 002 SWITCHER ---------- */
+  /* ---------- 3. HERO 5-PV AUTO-TRANSITION + FLASH WIPE ---------- */
+  const PV_CAPTIONS = [
+    'PV 001 // LIÊN — BÊN GIẾNG ĐÔI & CẦU GỖ TRONG SƯƠNG',
+    'PV 002 // LIÊN — TRƯỚC CỔNG CHÙA ĐÊM HOÀNG HÔN',
+    'PV 003 // LIÊN — TƯỜNG VÔI & MÁI NGÓI NHÀ PHÚ HỘ',
+    'PV 004 // LIÊN — ÁNH MẮT OÁN NIỆM HAI ĐẦU',
+    'PV 005 // SONG HÀNH — MINH & LIÊN GIỮA SƯƠNG MÙ'
+  ];
   const pvBtns = [...document.querySelectorAll('.pv-btn')];
+  const kvFlash = document.getElementById('kvFlash');
+  const kvCaption = document.getElementById('kvCaption');
+  let curPv = 0;
+  let pvTimer = null;
+
+  function setPv(idx, triggerFlash = true) {
+    curPv = (idx + pvBtns.length) % pvBtns.length;
+    pvBtns.forEach((b, i) => {
+      if (i === curPv) {
+        b.classList.remove('active');
+        void b.offsetWidth; // restart progress bar animation cleanly
+        b.classList.add('active');
+      } else {
+        b.classList.remove('active');
+      }
+      const bg = document.getElementById('kvBg' + i);
+      if (bg) bg.classList.toggle('active', i === curPv);
+    });
+    if (kvCaption) kvCaption.textContent = PV_CAPTIONS[curPv] || '';
+    if (triggerFlash && kvFlash) {
+      kvFlash.classList.remove('run');
+      void kvFlash.offsetWidth;
+      kvFlash.classList.add('run');
+    }
+  }
+  function resetPvTimer() {
+    if (pvTimer) clearInterval(pvTimer);
+    pvTimer = setInterval(() => setPv(curPv + 1, true), 5500);
+  }
   pvBtns.forEach(btn => {
     btn.addEventListener('click', () => {
-      const idx = Number(btn.dataset.pv);
-      pvBtns.forEach(b => b.classList.toggle('active', b === btn));
-      document.getElementById('kvBg0').classList.toggle('active', idx === 0);
-      document.getElementById('kvBg1').classList.toggle('active', idx === 1);
+      setPv(Number(btn.dataset.pv), true);
+      resetPvTimer();
     });
   });
+  resetPvTimer();
 
-  /* ---------- 4. CHARACTER DOSSIER (LIÊN & MINH + REAL E0/E2 CUTOUT SWAP) ---------- */
+  /* ---------- 4. CHARACTER DOSSIER (DEFAULT OÁN NIỆM + HORIZONTAL AUTO-SLIDE) ---------- */
+  const CHAR_ORDER = ['lien', 'minh'];
   const CHARACTERS = {
     lien: {
       num: '01',
@@ -166,10 +202,8 @@
       classLabel: 'OAN HỒN',
       faction: 'VEN HỒ BẮC BỘ',
       bio: 'Cô gái 20 tuổi hiền lành, thật thà và giàu lòng tự trọng, thích ca hát và chăm hoa sen bên hồ. Bị kẻ quyền thế nhà phú hộ hãm hại, vu khống và bị cả làng quay lưng; bị trói dìm xuống hồ phi tang, hóa thành oan hồn hai đầu: một đầu đau đớn cam chịu, một đầu méo mó phẫn nộ.',
-      e0: 'assets/char_nu_e0.png',
-      e2: 'assets/char_nu_e2.png',
-      e0Tag: 'ARCHIVE // E0 — TĨNH LẶNG',
-      e2Tag: 'ARCHIVE // E2 — OÁN NIỆM PHẪN NỘ',
+      img: 'assets/char_nu_e2.png',
+      tag: 'ARCHIVE // OÁN NIỆM — PHẪN NỘ',
     },
     minh: {
       num: '02',
@@ -181,53 +215,126 @@
       classLabel: 'THẦY THUỐC',
       faction: 'THĂNG LONG / BẮC BỘ',
       bio: 'Bạn thân thuở nhỏ của Liên, điềm đạm, tốt bụng và kiên trì. Từng rời làng lên Thăng Long học nghề thuốc và hứa sẽ trở về. Trở lại ngôi làng hoang tàn phủ sương, Minh mang túi vải đựng thuốc đi tìm sự thật, thu thập ký ức để giải thoát oán niệm cho Liên.',
-      e0: 'assets/char_nam_e0.png',
-      e2: 'assets/char_nam_e2.png',
-      e0Tag: 'ARCHIVE // E0 — HÀNH TRANG TRỞ VỀ',
-      e2Tag: 'ARCHIVE // E2 — ĐỐI MẶT SỰ THẬT',
+      img: 'assets/char_nam_e2.png',
+      tag: 'ARCHIVE // OÁN NIỆM — ĐỐI MẶT SỰ THẬT',
     }
   };
 
-  let curChar = 'lien';
-  let curE = 'e0';
+  let curCharIdx = 0;
+  let charTimer = null;
+  let charPaused = false;
+  let charSwitching = false;
 
-  function updateCharacter(animate = true) {
-    const c = CHARACTERS[curChar];
-    const img = document.getElementById('charImg');
-    const sq = document.getElementById('charFrameSq');
-    const apply = () => {
-      document.getElementById('charStars').textContent = c.stars;
-      document.getElementById('charName').textContent = c.name;
-      document.getElementById('charAlias').textContent = c.alias;
-      document.getElementById('charMeta').textContent = c.meta;
-      document.getElementById('charClassCode').textContent = c.classCode;
-      document.getElementById('charClassLabel').textContent = c.classLabel;
-      document.getElementById('charFactionLabel').textContent = c.faction;
-      document.getElementById('charBio').textContent = c.bio;
-      document.getElementById('charBigNum').textContent = c.num;
-      document.getElementById('charFrameTag').textContent = curE === 'e0' ? c.e0Tag : c.e2Tag;
-      sq.classList.toggle('e2-mode', curE === 'e2');
-      img.src = c[curE];
-      img.alt = c.name;
-      img.classList.remove('switching');
-    };
-    if (animate) {
-      img.classList.add('switching');
-      setTimeout(apply, 180);
-    } else {
-      apply();
-    }
-    document.querySelectorAll('.char-slot[data-char]').forEach(s => s.classList.toggle('active', s.dataset.char === curChar));
-    document.querySelectorAll('.e-btn').forEach(b => b.classList.toggle('active', b.dataset.e === curE));
+  function restartCharSlotProgress() {
+    const key = CHAR_ORDER[curCharIdx];
+    document.querySelectorAll('.char-slot[data-char]').forEach(s => {
+      if (s.dataset.char === key) {
+        s.classList.remove('active');
+        void s.offsetWidth;
+        s.classList.add('active');
+      } else {
+        s.classList.remove('active');
+      }
+    });
   }
-  updateCharacter(false);
 
+  function applyCharData(c) {
+    document.getElementById('charStars').textContent = c.stars;
+    document.getElementById('charName').textContent = c.name;
+    document.getElementById('charAlias').textContent = c.alias;
+    document.getElementById('charMeta').textContent = c.meta;
+    document.getElementById('charClassCode').textContent = c.classCode;
+    document.getElementById('charClassLabel').textContent = c.classLabel;
+    document.getElementById('charFactionLabel').textContent = c.faction;
+    document.getElementById('charBio').textContent = c.bio;
+    document.getElementById('charBigNum').textContent = c.num;
+    document.getElementById('charFrameTag').textContent = c.tag;
+    const sq = document.getElementById('charFrameSq');
+    sq.classList.add('e2-mode');
+    const img = document.getElementById('charImg');
+    img.src = c.img;
+    img.alt = c.name;
+  }
+
+  function slideToCharacter(nextIdx, dir = 1, animate = true) {
+    const targetIdx = (nextIdx + CHAR_ORDER.length) % CHAR_ORDER.length;
+    if (animate && (charSwitching || targetIdx === curCharIdx)) return;
+    curCharIdx = targetIdx;
+    const c = CHARACTERS[CHAR_ORDER[curCharIdx]];
+    const img = document.getElementById('charImg');
+    const info = document.querySelector('.char-left');
+
+    if (!animate) {
+      applyCharData(c);
+      restartCharSlotProgress();
+      return;
+    }
+
+    charSwitching = true;
+    const outCls = dir >= 0 ? 'out-left' : 'out-right';
+    const inCls = dir >= 0 ? 'in-from-right' : 'in-from-left';
+    img.classList.add(outCls);
+    if (info) info.classList.add(outCls);
+
+    setTimeout(() => {
+      applyCharData(c);
+      img.classList.remove(outCls);
+      img.classList.add(inCls);
+      if (info) { info.classList.remove(outCls); info.classList.add(inCls); }
+      void img.offsetWidth;
+      requestAnimationFrame(() => {
+        img.classList.remove(inCls);
+        if (info) info.classList.remove(inCls);
+        charSwitching = false;
+      });
+    }, 240);
+    restartCharSlotProgress();
+  }
+
+  function resetCharTimer() {
+    if (charTimer) clearInterval(charTimer);
+    charTimer = setInterval(() => {
+      if (charPaused || document.getElementById('rosterModal').classList.contains('open')) return;
+      slideToCharacter(curCharIdx + 1, 1, true);
+    }, 6500);
+  }
+
+  applyCharData(CHARACTERS.lien);
+  restartCharSlotProgress();
+  resetCharTimer();
+
+  const charSec = document.getElementById('character');
+  if (charSec) {
+    charSec.addEventListener('mouseenter', () => { charPaused = true; });
+    charSec.addEventListener('mouseleave', () => { charPaused = false; });
+  }
   document.querySelectorAll('.char-slot[data-char]').forEach(s => {
-    s.addEventListener('click', () => { curChar = s.dataset.char; updateCharacter(true); });
+    s.addEventListener('click', () => {
+      const idx = CHAR_ORDER.indexOf(s.dataset.char);
+      if (idx >= 0) {
+        slideToCharacter(idx, idx > curCharIdx ? 1 : -1, true);
+        resetCharTimer();
+      }
+    });
   });
-  document.querySelectorAll('.e-btn').forEach(b => {
-    b.addEventListener('click', () => { curE = b.dataset.e; updateCharacter(true); });
-  });
+  const charPrevBtn = document.getElementById('charPrev');
+  const charNextBtn = document.getElementById('charNext');
+  if (charPrevBtn) charPrevBtn.addEventListener('click', () => { slideToCharacter(curCharIdx - 1, -1, true); resetCharTimer(); });
+  if (charNextBtn) charNextBtn.addEventListener('click', () => { slideToCharacter(curCharIdx + 1, 1, true); resetCharTimer(); });
+
+  // Touch swipe support on Character Center Stage
+  const charCenter = document.getElementById('charCenter');
+  if (charCenter) {
+    let chTouchX = 0;
+    charCenter.addEventListener('touchstart', (e) => { chTouchX = e.touches[0].clientX; }, { passive: true });
+    charCenter.addEventListener('touchend', (e) => {
+      const dx = e.changedTouches[0].clientX - chTouchX;
+      if (Math.abs(dx) > 40) {
+        slideToCharacter(curCharIdx + (dx < 0 ? 1 : -1), dx < 0 ? 1 : -1, true);
+        resetCharTimer();
+      }
+    });
+  }
 
   // Roster Modal (MORE +)
   const rosterModal = document.getElementById('rosterModal');
@@ -236,62 +343,121 @@
   rosterModal.addEventListener('click', (e) => { if (e.target === rosterModal) rosterModal.classList.remove('open'); });
   document.querySelectorAll('.roster-card[data-pick]').forEach(card => {
     card.addEventListener('click', () => {
-      curChar = card.dataset.pick;
-      updateCharacter(true);
+      const idx = CHAR_ORDER.indexOf(card.dataset.pick);
+      if (idx >= 0) slideToCharacter(idx, idx > curCharIdx ? 1 : -1, true);
+      resetCharTimer();
       rosterModal.classList.remove('open');
     });
   });
 
-  /* ---------- 5. NEWS SECTION (FEATURED + CHAMFERED TABS + READER) ---------- */
+  /* ---------- 5. NEWS SECTION (HORIZONTAL SLIDE TRACK + AUTO-ADVANCE) ---------- */
   const NEWS_SLIDES = [
     {
       tag: 'ARCHIVE // 01',
-      title: '[SỰ KIỆN] CỔNG CHÙA & ĐÊM SƯƠNG ĐẦU THẾ KỶ XX',
-      img: 'assets/V5_01_Hero_CongChua.png',
-      body: ['Bối cảnh ngôi làng Bắc Bộ hư cấu thời Pháp thuộc được dựng lại với ánh sáng hoàng hôn lạnh, đèn lồng ấm trước Cổng Chùa và lớp sương mù chiều sâu Arnold aiFog.', 'Người chơi trong vai Minh lần theo dấu vết xưa để khôi phục ký ức bị cả ngôi làng cố tình vùi lấp.']
+      title: '[PV MỚI] LIÊN — BÊN GIẾNG ĐÔI & CẦU GỖ TRONG SƯƠNG',
+      img: 'assets/V5_PV_Nu_GiengDoi.png',
+      body: ['Góc quay đơn nhân vật mới đưa Liên đứng sát cụm giếng đá đôi và cây cầu gỗ sáng ánh đèn ấm.', 'Sương mù xanh xám tạo tương phản mạnh giữa khao khát sống và oán niệm ngàn năm.']
     },
     {
       tag: 'ARCHIVE // 02',
-      title: '[HỒ SƠ] BI KỊCH NHÀ PHÚ HỘ & NGƯỜI HẦU TÊN LIÊN',
-      img: 'assets/V5_02_Hero_NhaPhuHo.png',
-      body: ['Gian nhà ngói đỏ cổ của nhà phú hộ là nơi bi kịch bắt đầu. Liên từng là cô gái hiền lành, sống thật thà và có lòng tự trọng.', 'Không chỉ kẻ gây tội ác mới đáng sợ — sự im lặng và định kiến quay lưng của cộng đồng mới đẩy cô đến tận cùng oán niệm.']
+      title: '[PV MỚI] LIÊN — TRƯỚC CỔNG CHÙA ĐÊM HOÀNG HÔN',
+      img: 'assets/V5_PV_Nu_CongChua.png',
+      body: ['Cổng chùa rêu phong loé ánh đèn vàng phía sau bóng dáng hai đầu tái nhợt của Liên.', 'Toàn bộ cảnh quay được render 2K Arnold kết hợp khử nhiễu Intel OIDN.']
     },
     {
       tag: 'ARCHIVE // 03',
-      title: '[DEVLOG] KỸ THUẬT DOF ARNOLD & TÁCH NỀN E0/E2',
+      title: '[PV MỚI] LIÊN — TƯỜNG VÔI & MÁI NGÓI NHÀ PHÚ HỘ',
+      img: 'assets/V5_PV_Nu_PhuHo.png',
+      body: ['Nơi bi kịch bắt đầu — tường vôi vàng ấm tương phản sắc lạnh của viền sáng Rhodes Cyan.', 'Không chỉ kẻ gây tội ác mới đáng sợ, sự im lặng của cộng đồng mới là điều kinh hoàng nhất.']
+    },
+    {
+      tag: 'ARCHIVE // 04',
+      title: '[HỒ SƠ] CẬN CẢNH OÁN NIỆM — LIÊN (75MM DOF)',
       img: 'assets/V5_03_Spotlight_Nu_GiengDoi.png',
-      body: ['Bộ render V5 khôi phục chuẩn không gian màu Raw cho hai nhân vật Liên & Minh, loại bỏ hoàn toàn vết lệch màu trên da và trang phục.', 'Hai phiên bản tách nền RGBA trong suốt (E0 Tĩnh Lặng & E2 Oán Niệm) cho phép đổi trực tiếp ngay trong khung Dossier phong cách Arknights.']
+      body: ['Ống kính tele 75mm xoá phông mượt mà làm nổi bật hai gương mặt đối lập trên một thân thể.', 'Mặc định hiển thị tạo hình Oán Niệm với viền sáng 2 màu Cyan – Đỏ Cam.']
+    },
+    {
+      tag: 'ARCHIVE // 05',
+      title: '[HỒ SƠ] MINH — THẦY THUỐC TRẺ TRỞ VỀ LÀNG',
+      img: 'assets/V5_04_Spotlight_Nam_PhuHo.png',
+      body: ['Minh mang theo túi thuốc và ký ức thuở nhỏ quay lại ngôi làng hoang tàn để tìm sự thật.', 'Người chơi trực tiếp điều khiển Minh ở góc nhìn thứ nhất, chú trọng khám phá & giải đố.']
     }
   ];
 
   const NEWS_CATS = {
     latest: [
-      { t: 'Cập nhật ánh sáng Hoàng hôn – Sương mù (Moody V5) cho toàn cảnh làng', d: '12/20/2026', s: 0 },
-      { t: 'Công bố hồ sơ chính thức nhân vật Liên (Oan hồn hai đầu)', d: '12/20/2026', s: 2 },
-      { t: 'Công bố hồ sơ chính thức nhân vật Minh (Thầy thuốc trẻ)', d: '12/20/2026', s: 1 },
-      { t: 'Khảo sát 5 trụ cột gameplay góc nhìn thứ nhất không thiên chiến đấu', d: '12/19/2026', s: 0 },
-      { t: 'Ra mắt logo chính thức HAI MẶT – OÁN THÂN', d: '12/19/2026', s: 1 }
+      { t: 'Ra mắt 3 PV đơn nhân vật Liên 2K mới (Giếng Đôi, Cổng Chùa, Nhà Phú Hộ)', d: '12/20/2026', s: 0 },
+      { t: 'Hồ sơ nhân vật tự lướt ngang & chuyển sang mặc định Oán Niệm', d: '12/20/2026', s: 3 },
+      { t: 'Công bố hồ sơ chính thức nhân vật Minh (Thầy thuốc trẻ)', d: '12/20/2026', s: 4 },
+      { t: 'Khảo sát 5 trụ cột gameplay góc nhìn thứ nhất không thiên chiến đấu', d: '12/19/2026', s: 1 },
+      { t: 'Ra mắt logo chính thức HAI MẶT – OÁN THÂN', d: '12/19/2026', s: 2 }
     ],
     event: [
-      { t: 'Đêm mở hồ sơ Cổng Chùa: Giải mã những lá thư chưa gửi', d: '12/18/2026', s: 0 },
-      { t: 'Sự kiện môi trường: Tìm di vật hoa sen bên Giếng Đôi', d: '12/17/2026', s: 2 },
-      { t: 'Ghi chép thực địa Nhà Phú Hộ đầu thế kỷ XX', d: '12/15/2026', s: 1 }
+      { t: 'Đêm mở hồ sơ Cổng Chùa: Giải mã những lá thư chưa gửi', d: '12/18/2026', s: 1 },
+      { t: 'Sự kiện môi trường: Tìm di vật hoa sen bên Giếng Đôi', d: '12/17/2026', s: 0 },
+      { t: 'Ghi chép thực địa Nhà Phú Hộ đầu thế kỷ XX', d: '12/15/2026', s: 2 }
     ],
     lore: [
-      { t: 'Ý nghĩa biểu tượng hai chiếc đầu: Khao khát sống & Oán hận', d: '12/14/2026', s: 2 },
-      { t: 'Chủ đề xã hội: Phản ánh định kiến & sự im lặng đổ lỗi nạn nhân', d: '12/12/2026', s: 1 },
-      { t: 'Hành trình từ Thăng Long về làng ven hồ của Minh', d: '12/10/2026', s: 0 }
+      { t: 'Ý nghĩa biểu tượng hai chiếc đầu: Khao khát sống & Oán hận', d: '12/14/2026', s: 3 },
+      { t: 'Chủ đề xã hội: Phản ánh định kiến & sự im lặng đổ lỗi nạn nhân', d: '12/12/2026', s: 2 },
+      { t: 'Hành trình từ Thăng Long về làng ven hồ của Minh', d: '12/10/2026', s: 4 }
     ]
   };
 
-  let curNewsSlide = 0;
-  function setNewsSlide(i) {
-    curNewsSlide = i;
-    const s = NEWS_SLIDES[i];
-    document.getElementById('newsFeatImg').src = s.img;
-    document.getElementById('newsFeatTitle').textContent = s.title;
-    document.querySelectorAll('.news-seg').forEach((seg, idx) => seg.classList.toggle('active', idx === i));
+  const newsTrack = document.getElementById('newsSliderTrack');
+  const newsSegsWrap = document.getElementById('newsSegs');
+  if (newsTrack) {
+    newsTrack.innerHTML = NEWS_SLIDES.map(s => `<img class="news-slide-item" src="${s.img}" alt="${s.title}" />`).join('');
   }
+  if (newsSegsWrap) {
+    newsSegsWrap.innerHTML = NEWS_SLIDES.map((_, i) => `<div class="news-seg${i === 0 ? ' active' : ''}" data-ns="${i}"></div>`).join('');
+  }
+
+  let curNewsSlide = 0;
+  let newsTimer = null;
+  let newsPaused = false;
+
+  function setNewsSlide(i) {
+    curNewsSlide = (i + NEWS_SLIDES.length) % NEWS_SLIDES.length;
+    const s = NEWS_SLIDES[curNewsSlide];
+    if (newsTrack) newsTrack.style.transform = `translate3d(-${curNewsSlide * 100}%, 0, 0)`;
+    document.getElementById('newsFeatTitle').textContent = s.title;
+    document.querySelectorAll('.news-seg').forEach((seg, idx) => {
+      if (idx === curNewsSlide) {
+        seg.classList.remove('active');
+        void seg.offsetWidth;
+        seg.classList.add('active');
+      } else {
+        seg.classList.remove('active');
+      }
+    });
+  }
+  function resetNewsTimer() {
+    if (newsTimer) clearInterval(newsTimer);
+    newsTimer = setInterval(() => {
+      if (newsPaused) return;
+      setNewsSlide(curNewsSlide + 1);
+    }, 4500);
+  }
+  const newsFeatCard = document.getElementById('newsFeatCard');
+  if (newsFeatCard) {
+    newsFeatCard.addEventListener('mouseenter', () => { newsPaused = true; });
+    newsFeatCard.addEventListener('mouseleave', () => { newsPaused = false; });
+    let nwTouchX = 0;
+    newsFeatCard.addEventListener('touchstart', (e) => { nwTouchX = e.touches[0].clientX; }, { passive: true });
+    newsFeatCard.addEventListener('touchend', (e) => {
+      const dx = e.changedTouches[0].clientX - nwTouchX;
+      if (Math.abs(dx) > 40) {
+        setNewsSlide(curNewsSlide + (dx < 0 ? 1 : -1));
+        resetNewsTimer();
+      }
+    });
+  }
+  const newsPrev = document.getElementById('newsPrev');
+  const newsNext = document.getElementById('newsNext');
+  if (newsPrev) newsPrev.addEventListener('click', (e) => { e.stopPropagation(); setNewsSlide(curNewsSlide - 1); resetNewsTimer(); });
+  if (newsNext) newsNext.addEventListener('click', (e) => { e.stopPropagation(); setNewsSlide(curNewsSlide + 1); resetNewsTimer(); });
+
   function renderNewsRows(cat) {
     const box = document.getElementById('newsRows');
     box.innerHTML = NEWS_CATS[cat].map(r => `
@@ -302,13 +468,21 @@
     `).join('');
     box.querySelectorAll('.news-row').forEach(el => {
       el.addEventListener('click', () => {
-        const slide = NEWS_SLIDES[Number(el.dataset.s)];
+        const idx = Number(el.dataset.s);
+        const slide = NEWS_SLIDES[idx];
+        setNewsSlide(idx);
+        resetNewsTimer();
         openReader(slide.tag, el.querySelector('.nt').textContent, slide.img, slide.body);
       });
     });
   }
   renderNewsRows('latest');
-  document.querySelectorAll('.news-seg').forEach(seg => seg.addEventListener('click', () => setNewsSlide(Number(seg.dataset.ns))));
+  setNewsSlide(0);
+  resetNewsTimer();
+  document.querySelectorAll('.news-seg').forEach(seg => seg.addEventListener('click', () => {
+    setNewsSlide(Number(seg.dataset.ns));
+    resetNewsTimer();
+  }));
   document.querySelectorAll('.folder-tab').forEach(tab => {
     tab.addEventListener('click', () => {
       document.querySelectorAll('.folder-tab').forEach(t => t.classList.toggle('active', t === tab));
@@ -730,12 +904,15 @@
   document.getElementById('readStoryBtn').addEventListener('click', openFullStory);
   document.getElementById('comicSideMore').addEventListener('click', openFullStory);
 
-  /* ---------- 9. GALLERY & LIGHTBOX ---------- */
+  /* ---------- 9. GALLERY & LIGHTBOX (9 FINAL 2K RENDERS) ---------- */
   const GALLERY = [
-    { tag: 'wall', title: 'HERO // CỔNG CHÙA ĐÊM SƯƠNG (35MM DOF)', spec: '35MM', img: 'assets/V5_01_Hero_CongChua.png' },
-    { tag: 'wall', title: 'HERO // NHÀ PHÚ HỘ HOÀNG HÔN (38MM DOF)', spec: '38MM', img: 'assets/V5_02_Hero_NhaPhuHo.png' },
-    { tag: 'char', title: 'SPOTLIGHT // LIÊN — OAN HỒN HAI ĐẦU', spec: '75MM', img: 'assets/V5_03_Spotlight_Nu_GiengDoi.png' },
+    { tag: 'char', title: 'PV 001 // LIÊN — BÊN GIẾNG ĐÔI & CẦU GỖ', spec: '35MM', img: 'assets/V5_PV_Nu_GiengDoi.png' },
+    { tag: 'char', title: 'PV 002 // LIÊN — TRƯỚC CỔNG CHÙA ĐÊM SƯƠNG', spec: '38MM', img: 'assets/V5_PV_Nu_CongChua.png' },
+    { tag: 'char', title: 'PV 003 // LIÊN — TRƯỚC NHÀ PHÚ HỘ', spec: '40MM', img: 'assets/V5_PV_Nu_PhuHo.png' },
+    { tag: 'char', title: 'SPOTLIGHT // LIÊN — OÁN HỒN HAI ĐẦU', spec: '75MM', img: 'assets/V5_03_Spotlight_Nu_GiengDoi.png' },
     { tag: 'char', title: 'SPOTLIGHT // MINH — THẦY THUỐC TRẺ', spec: '75MM', img: 'assets/V5_04_Spotlight_Nam_PhuHo.png' },
+    { tag: 'wall', title: 'HERO // CỔNG CHÙA SONG HÀNH (35MM DOF)', spec: '35MM', img: 'assets/V5_01_Hero_CongChua.png' },
+    { tag: 'wall', title: 'HERO // NHÀ PHÚ HỘ HOÀNG HÔN (38MM DOF)', spec: '38MM', img: 'assets/V5_02_Hero_NhaPhuHo.png' },
     { tag: 'wall', title: 'ENV // GIẾNG ĐÔI & CẦU GỖ TRONG SƯƠNG', spec: '32MM', img: 'assets/V5_05_Env_BridgeWell.png' },
     { tag: 'wall', title: 'DISCOVER // TOÀN CẢNH LÀNG BẮC BỘ', spec: 'TILT-SHIFT', img: 'assets/V5_06_Discover_TwilightMap.png' }
   ];

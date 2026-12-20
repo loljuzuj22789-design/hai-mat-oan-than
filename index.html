@@ -102,15 +102,19 @@
 
     <!-- SECTION 1: HOME / HERO (.page-kv) -->
     <section class="home-page page-kv" id="home">
-      <div class="kv-bg active" id="kvBg0" style="background-image:url('assets/V5_01_Hero_CongChua.png')"></div>
-      <div class="kv-bg" id="kvBg1" style="background-image:url('assets/V5_02_Hero_NhaPhuHo.png')"></div>
+      <div class="kv-bg active" id="kvBg0" style="background-image:url('assets/V5_PV_Nu_GiengDoi.png')"></div>
+      <div class="kv-bg" id="kvBg1" style="background-image:url('assets/V5_PV_Nu_CongChua.png')"></div>
+      <div class="kv-bg" id="kvBg2" style="background-image:url('assets/V5_PV_Nu_PhuHo.png')"></div>
+      <div class="kv-bg" id="kvBg3" style="background-image:url('assets/V5_03_Spotlight_Nu_GiengDoi.png')"></div>
+      <div class="kv-bg" id="kvBg4" style="background-image:url('assets/V5_01_Hero_CongChua.png')"></div>
+      <div class="kv-flash" id="kvFlash"></div>
       <div class="kv-fluted"></div>
       <div class="kv-scrim"></div>
 
       <div class="kv-inner">
         <div class="kv-top-tag">
           <span class="reticle-sq cyan"></span>
-          <span>FIRST-PERSON SURVIVAL HORROR · LÀNG BẮC BỘ ĐẦU THẾ KỶ XX</span>
+          <span id="kvCaption">PV 001 // LIÊN — BÊN GIẾNG ĐÔI &amp; CẦU GỖ</span>
         </div>
 
         <div class="kv-bottom">
@@ -134,10 +138,13 @@
           </div>
 
           <div class="kv-right">
-            <div class="pv-bar">
+            <div class="pv-bar" id="pvBar">
               <span>PV</span>
               <button class="pv-btn active" data-pv="0">001</button>
               <button class="pv-btn" data-pv="1">002</button>
+              <button class="pv-btn" data-pv="2">003</button>
+              <button class="pv-btn" data-pv="3">004</button>
+              <button class="pv-btn" data-pv="4">005</button>
             </div>
             <img class="kv-logo" src="assets/logo_main.png" alt="Hai Mặt – Oán Thân" />
             <div class="kv-wordmark-sub">HAI MẶT – OÁN THÂN</div>
@@ -171,19 +178,16 @@
           </div>
 
           <p class="char-bio" id="charBio"></p>
-
-          <div class="e-toggle">
-            <button class="e-btn active" data-e="e0">E0 // TĨNH</button>
-            <button class="e-btn" data-e="e2">E2 // OÁN NIỆM</button>
-          </div>
         </div>
 
-        <div class="char-center">
-          <div class="char-frame-sq" id="charFrameSq">
-            <span class="char-frame-tag" id="charFrameTag">ARCHIVE // E0 STANDARD</span>
+        <div class="char-center" id="charCenter">
+          <button class="char-arrow prev" id="charPrev" aria-label="Nhân vật trước">◀</button>
+          <div class="char-frame-sq e2-mode" id="charFrameSq">
+            <span class="char-frame-tag" id="charFrameTag">ARCHIVE // OÁN NIỆM</span>
             <span class="char-big-num" id="charBigNum">01</span>
           </div>
-          <img class="char-img" id="charImg" src="assets/char_nu_e0.png" alt="Liên 3D Cutout" />
+          <img class="char-img" id="charImg" src="assets/char_nu_e2.png" alt="Liên 3D Cutout" />
+          <button class="char-arrow next" id="charNext" aria-label="Nhân vật tiếp">▶</button>
         </div>
 
         <div class="char-right">
@@ -219,17 +223,17 @@
       </div>
 
       <div class="news-wrap">
-        <div class="news-card-feat">
-          <img id="newsFeatImg" src="assets/V5_01_Hero_CongChua.png" alt="Featured" />
+        <div class="news-card-feat" id="newsFeatCard">
+          <div class="news-slider-vp">
+            <div class="news-slider-track" id="newsSliderTrack"></div>
+            <button class="news-arrow prev" id="newsPrev" aria-label="Tin trước">◀</button>
+            <button class="news-arrow next" id="newsNext" aria-label="Tin tiếp">▶</button>
+          </div>
           <div class="news-card-bar">
-            <strong id="newsFeatTitle">[SỰ KIỆN] CỔNG CHÙA &amp; ĐÊM SƯƠNG ĐẦU THẾ KỶ XX</strong>
+            <strong id="newsFeatTitle">[SỰ KIỆN] LIÊN — BÊN GIẾNG ĐÔI &amp; CẦU GỖ TRONG SƯƠNG</strong>
             <button class="news-read-btn" id="newsFeatOpen">READ &gt;&gt;</button>
           </div>
-          <div class="news-segs">
-            <div class="news-seg active" data-ns="0"></div>
-            <div class="news-seg" data-ns="1"></div>
-            <div class="news-seg" data-ns="2"></div>
-          </div>
+          <div class="news-segs" id="newsSegs"></div>
         </div>
 
         <div>

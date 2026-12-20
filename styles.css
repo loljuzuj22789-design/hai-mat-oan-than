@@ -650,26 +650,7 @@ html, body {
   margin-bottom: 24px;
   position: relative;
 }
-.e-toggle {
-  display: inline-flex;
-  border: 1.5px solid var(--ak-ink);
-  background: rgba(255,255,255,0.45);
-}
-.e-btn {
-  font-family: var(--ak-font-display);
-  font-size: 13px;
-  letter-spacing: 0.16em;
-  padding: 8px 20px;
-  border: none;
-  background: transparent;
-  color: var(--ak-muted);
-  cursor: pointer;
-  transition: all 0.22s var(--ak-ease);
-}
-.e-btn.active {
-  background: var(--ak-ink);
-  color: var(--ak-cyan);
-}
+
 
 /* Center Stage — Frame-breaking Transparent RGBA Cutout */
 .char-center {
@@ -1600,6 +1581,144 @@ html, body {
 .reader-box img { width: 100%; aspect-ratio: 16/9; object-fit: cover; margin: 14px 0; border: 1px solid var(--ak-ink); }
 .reader-box p { font-size: 14.5px; line-height: 1.75; color: #262e34; margin-bottom: 12px; }
 
+/* Hero flash wipe overlay + animated PV progress underline */
+.kv-flash {
+  position: absolute;
+  inset: 0;
+  z-index: 3;
+  pointer-events: none;
+  opacity: 0;
+  background:
+    linear-gradient(180deg, rgba(34,184,238,0.18) 0%, rgba(255,255,255,0.22) 50%, rgba(34,184,238,0.12) 100%),
+    repeating-linear-gradient(0deg, rgba(255,255,255,0.08) 0 1px, transparent 1px 4px);
+}
+.kv-flash.run {
+  animation: kvFlashWipe 0.55s var(--ak-ease);
+}
+@keyframes kvFlashWipe {
+  0% { opacity: 0.72; }
+  100% { opacity: 0; }
+}
+.pv-btn {
+  position: relative;
+  overflow: hidden;
+  padding: 4px 8px 7px;
+}
+.pv-btn.active::after {
+  content: '';
+  position: absolute;
+  left: 0; bottom: 0;
+  height: 2px;
+  width: 100%;
+  background: var(--ak-cyan);
+  transform-origin: left center;
+  animation: akProgressFill 5.5s linear forwards;
+}
+@keyframes akProgressFill {
+  from { transform: scaleX(0); }
+  to { transform: scaleX(1); }
+}
+
+/* Character Dossier directional slide + Oán Niệm default + auto progress */
+.char-arrow {
+  position: absolute;
+  top: 50%;
+  transform: translateY(-50%);
+  width: 36px; height: 48px;
+  z-index: 5;
+  background: rgba(18, 22, 26, 0.72);
+  border: 1px solid rgba(34, 184, 238, 0.55);
+  color: #ffffff;
+  font-size: 13px;
+  cursor: pointer;
+  transition: all 0.2s var(--ak-ease);
+}
+.char-arrow:hover { background: var(--ak-cyan); color: var(--ak-ink); }
+.char-arrow.prev { left: 6px; }
+.char-arrow.next { right: 6px; }
+
+.char-img {
+  transition: transform 0.42s var(--ak-ease), opacity 0.36s var(--ak-ease);
+}
+.char-img.out-left { opacity: 0; transform: translateX(-56px) scale(0.96); }
+.char-img.out-right { opacity: 0; transform: translateX(56px) scale(0.96); }
+.char-img.in-from-right { opacity: 0; transform: translateX(56px) scale(0.96); transition: none; }
+.char-img.in-from-left { opacity: 0; transform: translateX(-56px) scale(0.96); transition: none; }
+
+.char-left {
+  transition: transform 0.38s var(--ak-ease), opacity 0.32s var(--ak-ease);
+}
+.char-left.out-left { opacity: 0; transform: translateX(-28px); }
+.char-left.out-right { opacity: 0; transform: translateX(28px); }
+.char-left.in-from-right { opacity: 0; transform: translateX(28px); transition: none; }
+.char-left.in-from-left { opacity: 0; transform: translateX(-28px); transition: none; }
+
+.char-slot.active::after {
+  content: '';
+  position: absolute;
+  left: 0; right: 0; bottom: 0;
+  height: 3px;
+  background: var(--ak-cyan);
+  transform-origin: left center;
+  animation: akProgressFill 6.5s linear forwards;
+  z-index: 4;
+}
+#character:hover .char-slot.active::after { animation-play-state: paused; }
+
+/* News horizontal flex-track slider + animated progress bar */
+.news-slider-vp {
+  position: relative;
+  width: 100%;
+  aspect-ratio: 16 / 9;
+  overflow: hidden;
+  background: #101418;
+}
+.news-slider-track {
+  display: flex;
+  width: 100%;
+  height: 100%;
+  transition: transform 0.65s var(--ak-ease);
+  will-change: transform;
+}
+.news-slide-item {
+  flex: 0 0 100%;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+}
+.news-arrow {
+  position: absolute;
+  top: 50%;
+  transform: translateY(-50%);
+  width: 32px; height: 40px;
+  background: rgba(14, 18, 22, 0.72);
+  border: 1px solid rgba(255, 255, 255, 0.35);
+  color: #ffffff;
+  font-size: 12px;
+  cursor: pointer;
+  z-index: 4;
+  transition: all 0.2s;
+}
+.news-arrow:hover { background: var(--ak-cyan); color: var(--ak-ink); border-color: var(--ak-cyan); }
+.news-arrow.prev { left: 8px; }
+.news-arrow.next { right: 8px; }
+.news-seg {
+  position: relative;
+  overflow: hidden;
+  background: rgba(255, 255, 255, 0.25);
+}
+.news-seg.active { background: rgba(255, 255, 255, 0.25); }
+.news-seg.active::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background: var(--ak-cyan);
+  transform-origin: left center;
+  animation: akProgressFill 4.5s linear forwards;
+}
+#newsFeatCard:hover .news-seg.active::after { animation-play-state: paused; }
+
 /* ---------- Responsive Tablet & Mobile Architecture ---------- */
 @media (max-width: 1023px) {
   :root { --nav-h: 60px; }
@@ -1665,8 +1784,6 @@ html, body {
   .char-left { order: 3; }
   .char-emblem-wm { width: 140px; top: 18px; right: 0; left: auto; }
   .char-bio { max-width: 100%; font-size: 13.5px; }
-  .e-toggle { display: flex; width: 100%; }
-  .e-btn { flex: 1; padding: 10px 12px; }
 
   /* News */
   .news-wrap { grid-template-columns: 1fr; gap: 26px; }
