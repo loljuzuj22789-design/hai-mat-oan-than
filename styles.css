@@ -644,8 +644,8 @@ button, a, .char-slot, .gal-card, .prts-pin, .roster-card, .news-row {
   text-shadow: 0 2px 10px rgba(0,0,0,0.55);
 }
 
-/* PC Cinema Stage Optimization for wide 2:1 PV 001 launch banner */
-@media (min-width: 1024px) {
+/* Universal Cinema Stage Optimization for PV 001 launch visual (widescreen, split-pane PC & landscape) */
+@media (min-width: 600px), (orientation: landscape) {
   .kv-bg-ambient {
     display: block;
     position: absolute;
@@ -661,18 +661,18 @@ button, a, .char-slot, .gal-card, .prts-pin, .roster-card, .news-row {
   }
   .page-kv.pv0-active .kv-bg-ambient { opacity: 1; }
   #kvBg0 {
-    top: calc(var(--nav-h) + 14px);
+    top: calc(var(--nav-h) + env(safe-area-inset-top) + 12px);
     bottom: 132px;
-    left: 32px;
-    right: calc(var(--rail-w) + 32px);
+    left: 16px;
+    right: 16px;
     background-size: contain;
     background-repeat: no-repeat;
     background-position: center center;
     transform: scale(1);
-    filter: drop-shadow(0 24px 56px rgba(0, 0, 0, 0.72));
+    filter: drop-shadow(0 20px 48px rgba(0, 0, 0, 0.72));
     z-index: 1;
   }
-  #kvBg0.active { opacity: 1; transform: scale(1.015); }
+  #kvBg0.active { opacity: 1; transform: scale(1.01); }
   .kv-fluted { transition: opacity 0.5s var(--ak-ease); }
   .page-kv.pv0-active .kv-fluted { opacity: 0; }
   .page-kv.pv0-active .kv-scrim {
@@ -685,10 +685,11 @@ button, a, .char-slot, .gal-card, .prts-pin, .roster-card, .news-row {
     );
   }
   .page-kv.pv0-active .kv-inner {
-    padding: calc(var(--nav-h) + 18px) calc(var(--rail-w) + 36px) 44px 36px;
+    padding: calc(var(--nav-h) + env(safe-area-inset-top) + 16px) 20px 44px 20px;
   }
   .page-kv.pv0-active .kv-watermark,
-  .page-kv.pv0-active .kv-logo {
+  .page-kv.pv0-active .kv-logo,
+  .page-kv.pv0-active .kv-wordmark-sub {
     display: none;
   }
   .page-kv.pv0-active .kv-tagline {
@@ -697,6 +698,89 @@ button, a, .char-slot, .gal-card, .prts-pin, .roster-card, .news-row {
   }
   .page-kv.pv0-active .pv-bar {
     margin-bottom: 4px;
+  }
+}
+
+@media (min-width: 1024px) {
+  #kvBg0 {
+    top: calc(var(--nav-h) + 14px);
+    left: 32px;
+    right: calc(var(--rail-w) + 32px);
+  }
+  #kvBg0.active { transform: scale(1.015); }
+  .page-kv.pv0-active .kv-inner {
+    padding: calc(var(--nav-h) + 18px) calc(var(--rail-w) + 36px) 44px 36px;
+  }
+}
+
+/* Portrait phone (Android / iOS) Cinema Stage for vertical logo-free PV 001 */
+@media (max-width: 599px) and (orientation: portrait) {
+  .page-kv.pv0-active .kv-bg-ambient {
+    display: block;
+    position: absolute;
+    inset: 0;
+    background-image: url('assets/V5_PV_00_Mobile_Clean.jpg') !important;
+    background-size: cover;
+    background-position: center;
+    filter: blur(22px) brightness(0.32) saturate(1.15);
+    transform: scale(1.12);
+    opacity: 1;
+    pointer-events: none;
+    z-index: 0;
+  }
+  #kvBg0 {
+    top: calc(var(--nav-h) + env(safe-area-inset-top) + 4px);
+    bottom: calc(108px + env(safe-area-inset-bottom));
+    left: 0;
+    right: 0;
+    background-image: url('assets/V5_PV_00_Mobile_Clean.jpg') !important;
+    background-size: contain;
+    background-repeat: no-repeat;
+    background-position: center center;
+    transform: none !important;
+    z-index: 1;
+  }
+  #kvBg0.active { opacity: 1; transform: none !important; }
+  .page-kv.pv0-active .kv-fluted,
+  .page-kv.pv0-active .kv-logo,
+  .page-kv.pv0-active .kv-wordmark-sub,
+  .page-kv.pv0-active .kv-watermark,
+  .page-kv.pv0-active .kv-tagline {
+    display: none;
+  }
+  .page-kv.pv0-active .kv-scrim {
+    background: linear-gradient(
+      180deg,
+      rgba(10,14,18,0.44) 0%,
+      rgba(10,14,18,0.0) 14%,
+      rgba(10,14,18,0.0) 76%,
+      rgba(10,14,18,0.86) 88%,
+      rgba(10,14,18,0.97) 100%
+    );
+  }
+  .page-kv.pv0-active .kv-inner {
+    padding: calc(var(--nav-h) + env(safe-area-inset-top) + 10px) max(12px, env(safe-area-inset-right)) calc(34px + env(safe-area-inset-bottom)) max(12px, env(safe-area-inset-left));
+    gap: 8px;
+  }
+  .page-kv.pv0-active .kv-bottom { gap: 8px; }
+  .page-kv.pv0-active .pv-bar { margin-bottom: 2px; }
+  .page-kv.pv0-active .store-row {
+    grid-template-columns: repeat(3, 1fr);
+    gap: 6px;
+  }
+  .page-kv.pv0-active .store-badge:nth-child(3) { grid-column: auto; }
+  .page-kv.pv0-active .store-badge {
+    padding: 7px 6px;
+    min-height: 44px;
+    text-align: center;
+  }
+  .page-kv.pv0-active .store-badge small {
+    font-size: 8px;
+    letter-spacing: 0.08em;
+  }
+  .page-kv.pv0-active .store-badge strong {
+    font-size: 10.5px;
+    letter-spacing: 0.04em;
   }
 }
 
@@ -1932,7 +2016,6 @@ button, a, .char-slot, .gal-card, .prts-pin, .roster-card, .news-row {
 
   /* Hero — dynamic Android viewport height & crisp readability */
   .page-kv { min-height: 100svh; min-height: 100dvh; padding: 0; }
-  #kvBg0 { background-position: 62% center; }
   .kv-scrim {
     background:
       linear-gradient(90deg, rgba(10,14,18,0.68) 0%, rgba(10,14,18,0.22) 56%, rgba(10,14,18,0.38) 100%),
@@ -1955,7 +2038,7 @@ button, a, .char-slot, .gal-card, .prts-pin, .roster-card, .news-row {
   .kv-logo { width: 142px; }
   .kv-wordmark-sub { font-size: 12px; letter-spacing: 0.22em; }
   .kv-left { width: 100%; }
-  .kv-watermark { font-size: 2.7rem; margin-bottom: -10px; }
+  .kv-watermark { font-size: 2.7rem; line-height: 1.0; margin-bottom: 6px; }
   .kv-tagline { font-size: 11.5px; letter-spacing: 0.14em; }
   .store-row { display: grid; grid-template-columns: repeat(2, 1fr); gap: 8px; }
   .store-badge { min-width: 0; padding: 10px 12px; min-height: 46px; }
