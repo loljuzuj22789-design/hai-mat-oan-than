@@ -644,7 +644,7 @@ button, a, .char-slot, .gal-card, .prts-pin, .roster-card, .news-row {
   text-shadow: 0 2px 10px rgba(0,0,0,0.55);
 }
 
-/* Universal Cinema Stage Optimization for PV 001 launch visual (widescreen, split-pane PC & landscape) */
+/* Universal Full-Bleed Cinema Stage Optimization for PV 001 launch visual */
 @media (min-width: 600px), (orientation: landscape) {
   .kv-bg-ambient {
     display: block;
@@ -652,7 +652,7 @@ button, a, .char-slot, .gal-card, .prts-pin, .roster-card, .news-row {
     inset: 0;
     background-size: cover;
     background-position: center;
-    filter: blur(28px) brightness(0.30) saturate(1.15);
+    filter: blur(22px) brightness(0.55) saturate(1.2);
     transform: scale(1.12);
     opacity: 0;
     transition: opacity 0.8s var(--ak-ease);
@@ -661,15 +661,17 @@ button, a, .char-slot, .gal-card, .prts-pin, .roster-card, .news-row {
   }
   .page-kv.pv0-active .kv-bg-ambient { opacity: 1; }
   #kvBg0 {
-    top: calc(var(--nav-h) + env(safe-area-inset-top) + 12px);
-    bottom: 132px;
-    left: 16px;
-    right: 16px;
+    top: calc(var(--nav-h) + env(safe-area-inset-top));
+    bottom: 64px;
+    left: 0;
+    right: 0;
     background-size: contain;
     background-repeat: no-repeat;
     background-position: center center;
     transform: scale(1);
-    filter: drop-shadow(0 20px 48px rgba(0, 0, 0, 0.72));
+    filter: none;
+    -webkit-mask-image: linear-gradient(180deg, transparent 0%, #000 8%, #000 90%, transparent 100%);
+    mask-image: linear-gradient(180deg, transparent 0%, #000 8%, #000 90%, transparent 100%);
     z-index: 1;
   }
   #kvBg0.active { opacity: 1; transform: scale(1.01); }
@@ -678,9 +680,9 @@ button, a, .char-slot, .gal-card, .prts-pin, .roster-card, .news-row {
   .page-kv.pv0-active .kv-scrim {
     background: linear-gradient(
       180deg,
-      rgba(10,14,18,0.22) 0%,
-      rgba(10,14,18,0.0) 16%,
-      rgba(10,14,18,0.0) 76%,
+      rgba(10,14,18,0.28) 0%,
+      rgba(10,14,18,0.0) 18%,
+      rgba(10,14,18,0.0) 74%,
       rgba(10,14,18,0.88) 100%
     );
   }
@@ -701,19 +703,35 @@ button, a, .char-slot, .gal-card, .prts-pin, .roster-card, .news-row {
   }
 }
 
+/* Desktop Widescreen: TRUE 100% Full-Bleed Edge-to-Edge 16:9 PV 001 */
 @media (min-width: 1024px) {
   #kvBg0 {
-    top: calc(var(--nav-h) + 14px);
-    left: 32px;
-    right: calc(var(--rail-w) + 32px);
+    top: 0;
+    bottom: 0;
+    left: 0;
+    right: 0;
+    background-size: cover;
+    background-position: center 44%;
+    -webkit-mask-image: none;
+    mask-image: none;
+    filter: none;
   }
-  #kvBg0.active { transform: scale(1.015); }
+  #kvBg0.active { opacity: 1; transform: scale(1.015); }
+  .page-kv.pv0-active .kv-scrim {
+    background: linear-gradient(
+      180deg,
+      rgba(10,14,18,0.34) 0%,
+      rgba(10,14,18,0.0) 18%,
+      rgba(10,14,18,0.0) 74%,
+      rgba(10,14,18,0.88) 100%
+    );
+  }
   .page-kv.pv0-active .kv-inner {
     padding: calc(var(--nav-h) + 18px) calc(var(--rail-w) + 36px) 44px 36px;
   }
 }
 
-/* Portrait phone (Android / iOS) Cinema Stage for vertical logo-free PV 001 */
+/* Portrait phone (Android / iOS): Full-Bleed Vertical Logo-Free PV 001 */
 @media (max-width: 599px) and (orientation: portrait) {
   .page-kv.pv0-active .kv-bg-ambient {
     display: block;
@@ -722,21 +740,21 @@ button, a, .char-slot, .gal-card, .prts-pin, .roster-card, .news-row {
     background-image: url('assets/V5_PV_00_Mobile_Clean.jpg') !important;
     background-size: cover;
     background-position: center;
-    filter: blur(22px) brightness(0.32) saturate(1.15);
+    filter: blur(22px) brightness(0.42) saturate(1.18);
     transform: scale(1.12);
     opacity: 1;
     pointer-events: none;
     z-index: 0;
   }
   #kvBg0 {
-    top: calc(var(--nav-h) + env(safe-area-inset-top) + 4px);
-    bottom: calc(108px + env(safe-area-inset-bottom));
+    top: calc(var(--nav-h) + env(safe-area-inset-top));
+    bottom: 0;
     left: 0;
     right: 0;
     background-image: url('assets/V5_PV_00_Mobile_Clean.jpg') !important;
-    background-size: contain;
+    background-size: cover;
     background-repeat: no-repeat;
-    background-position: center center;
+    background-position: center 14%;
     transform: none !important;
     z-index: 1;
   }
@@ -751,9 +769,9 @@ button, a, .char-slot, .gal-card, .prts-pin, .roster-card, .news-row {
   .page-kv.pv0-active .kv-scrim {
     background: linear-gradient(
       180deg,
-      rgba(10,14,18,0.44) 0%,
+      rgba(10,14,18,0.40) 0%,
       rgba(10,14,18,0.0) 14%,
-      rgba(10,14,18,0.0) 76%,
+      rgba(10,14,18,0.0) 74%,
       rgba(10,14,18,0.86) 88%,
       rgba(10,14,18,0.97) 100%
     );
