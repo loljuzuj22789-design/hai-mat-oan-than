@@ -143,13 +143,14 @@
   }, { threshold: 0.35 });
   pages.forEach(p => mobObserver.observe(p));
 
-  /* ---------- 3. HERO 5-PV AUTO-TRANSITION + FLASH WIPE ---------- */
+  /* ---------- 3. HERO 6-PV AUTO-TRANSITION + FLASH WIPE ---------- */
   const PV_CAPTIONS = [
-    'PV 001 // LIÊN — BÊN HỒ NƯỚC & CẦU GỖ TRONG SƯƠNG',
-    'PV 002 // LIÊN — TRƯỚC CỔNG LÀNG ĐÊM HOÀNG HÔN',
-    'PV 003 // LIÊN — TƯỜNG VÔI & MÁI NGÓI NHÀ PHÚ HỘ',
-    'PV 004 // LIÊN — ÁNH MẮT OÁN NIỆM HAI ĐẦU',
-    'PV 005 // SONG HÀNH — MINH & LIÊN GIỮA SƯƠNG MÙ'
+    'PV 001 // CHÍNH THỨC RA MẮT — HAI MẶT MỘT THÂN (02.02.2027)',
+    'PV 002 // LIÊN — BÊN HỒ NƯỚC & CẦU GỖ TRONG SƯƠNG',
+    'PV 003 // LIÊN — TRƯỚC CỔNG LÀNG ĐÊM HOÀNG HÔN',
+    'PV 004 // LIÊN — TƯỜNG VÔI & MÁI NGÓI NHÀ PHÚ HỘ',
+    'PV 005 // LIÊN — ÁNH MẮT OÁN NIỆM HAI ĐẦU',
+    'PV 006 // SONG HÀNH — MINH & LIÊN GIỮA SƯƠNG MÙ'
   ];
   const pvBtns = [...document.querySelectorAll('.pv-btn')];
   const kvFlash = document.getElementById('kvFlash');
@@ -190,7 +191,7 @@
   resetPvTimer();
 
   /* ---------- 4. CHARACTER DOSSIER (DEFAULT OÁN NIỆM + HORIZONTAL AUTO-SLIDE) ---------- */
-  const CHAR_ORDER = ['lien', 'minh'];
+  const CHAR_ORDER = ['lien', 'minh', 'lien_human', 'phuho'];
   const CHARACTERS = {
     lien: {
       num: '01',
@@ -217,6 +218,32 @@
       bio: 'Bạn thân thuở nhỏ của Liên, điềm đạm, tốt bụng và kiên trì. Từng rời làng lên Thăng Long học nghề thuốc và hứa sẽ trở về. Trở lại ngôi làng hoang tàn phủ sương, Minh mang túi vải đựng thuốc đi tìm sự thật, thu thập ký ức để giải thoát oán niệm cho Liên.',
       img: 'assets/char_nam_e2.png',
       tag: 'ARCHIVE // OÁN NIỆM — ĐỐI MẶT SỰ THẬT',
+    },
+    lien_human: {
+      num: '03',
+      stars: '★★★★★',
+      name: 'LIÊN (NHÂN GIAN)',
+      alias: 'THIẾU NỮ LÀNG QUÊ // LÚC CÒN SỐNG',
+      meta: 'AGE: 20 · ARCHIVE ID: VN-BB-003',
+      classCode: 'CV',
+      classLabel: 'NẠN NHÂN',
+      faction: 'NHÀ PHÚ HỘ / VEN HỒ',
+      bio: 'Hình bóng trong trẻo của Liên trước đêm bi kịch: cô gái 20 tuổi hiền lành, chịu thương chịu khó, yêu ca hát và chăm hoa sen bên hồ nước. Nụ cười dịu dàng ấy đã bị dập tắt bởi sự tàn nhẫn của nhà phú hộ và sự im lặng quay lưng của cả ngôi làng.',
+      img: 'assets/char_lien_human_e2.png',
+      tag: 'ARCHIVE // KÝ ỨC — TRƯỚC BI KỊCH',
+    },
+    phuho: {
+      num: '04',
+      stars: '★★★★★',
+      name: 'PHÚ HỘ',
+      alias: 'ĐỊA CHỦ QUYỀN THẾ // KẺ GÂY TỘI ÁC',
+      meta: 'AGE: 54 · ARCHIVE ID: VN-BB-004',
+      classCode: 'AN',
+      classLabel: 'ĐỊA CHỦ',
+      faction: 'NHÀ PHÚ HỘ BẮC BỘ',
+      bio: 'Kẻ đứng đầu gia tộc giàu có và quyền lực bậc nhất trong làng Bắc Bộ đầu thế kỷ XX. Ẩn sau vẻ ngoài đạo mạo áo gấm khăn đóng là bản chất tàn độc, lợi dụng tiền tài và địa vị để hãm hại Liên rồi dùng nỗi sợ hãi bịt miệng cả cộng đồng.',
+      img: 'assets/char_phuho_e2.png',
+      tag: 'ARCHIVE // OÁN NIỆM — KẺ THỦ ÁC',
     }
   };
 
@@ -929,6 +956,8 @@
     { tag: 'char', title: 'PV 003 // LIÊN — TRƯỚC NHÀ PHÚ HỘ', spec: '40MM', img: 'assets/V5_PV_Nu_PhuHo.png' },
     { tag: 'char', title: 'SPOTLIGHT // LIÊN — OÁN HỒN HAI ĐẦU', spec: '75MM', img: 'assets/V5_03_Spotlight_Nu_GiengDoi.png' },
     { tag: 'char', title: 'SPOTLIGHT // MINH — THẦY THUỐC TRẺ', spec: '75MM', img: 'assets/V5_04_Spotlight_Nam_PhuHo.png' },
+    { tag: 'char', title: 'SPOTLIGHT // LIÊN — NHÂN GIAN (LÚC CÒN SỐNG)', spec: '75MM', img: 'assets/V5_Spotlight_Lien_Human.png' },
+    { tag: 'char', title: 'SPOTLIGHT // PHÚ HỘ — ĐỊA CHỦ BẮC BỘ', spec: '75MM', img: 'assets/V5_Spotlight_PhuHo.png' },
     { tag: 'wall', title: 'HERO // CỔNG LÀNG SONG HÀNH (35MM DOF)', spec: '35MM', img: 'assets/V5_01_Hero_CongChua.png' },
     { tag: 'wall', title: 'HERO // NHÀ PHÚ HỘ HOÀNG HÔN (38MM DOF)', spec: '38MM', img: 'assets/V5_02_Hero_NhaPhuHo.png' },
     { tag: 'wall', title: 'ENV // HỒ NƯỚC & CẦU GỖ TRONG SƯƠNG', spec: '32MM', img: 'assets/V5_05_Env_BridgeWell.png' },
@@ -942,6 +971,7 @@
     const list = filter === 'all'
       ? GALLERY.filter(g => g.tag !== 'promo')
       : GALLERY.filter(g => g.tag === filter);
+    galGrid.classList.toggle('cols-4', list.length > 6);
     galGrid.innerHTML = list.map(g => `
       <div class="gal-card${g.promo ? ' promo-card' : ''}" data-img="${g.img}" data-title="${g.title}">
         <img src="${g.img}" alt="${g.title}" />

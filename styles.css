@@ -1447,6 +1447,14 @@ html, body {
   grid-template-columns: repeat(3, 1fr);
   gap: 18px;
 }
+.gal-grid.cols-4 {
+  grid-template-columns: repeat(4, 1fr);
+  gap: 14px;
+}
+.gal-grid.cols-4 .gal-cap {
+  padding: 6px 9px;
+  font-size: 11px;
+}
 .gal-card {
   border: 2px solid var(--ak-ink);
   background: var(--ak-ink);
@@ -1895,7 +1903,7 @@ html, body {
   .arc-nav { margin-top: 26px; }
 
   /* Gallery */
-  .gal-grid { grid-template-columns: repeat(2, 1fr); gap: 14px; }
+  .gal-grid, .gal-grid.cols-4 { grid-template-columns: repeat(2, 1fr); gap: 14px; }
 
   /* Modals — Critical Lightbox Inside-Frame Close Fix */
   .ak-modal { padding: 14px; }
@@ -1987,5 +1995,5 @@ html, body {
   .cf-caption h3 { font-size: 15px; }
   .cf-caption p { font-size: 11px; line-height: 1.4; }
   .cf-controls { margin-top: 12px; }
-  .gal-grid { grid-template-columns: 1fr; }
+  .gal-grid, .gal-grid.cols-4 { grid-template-columns: 1fr; }
 }

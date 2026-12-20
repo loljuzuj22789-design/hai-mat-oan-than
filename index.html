@@ -9,7 +9,7 @@
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Chakra+Petch:wght@500;600;700&family=Cormorant+Garamond:wght@600;700&family=Inter:wght@400;500;600&family=Oswald:wght@500;600;700&display=swap" rel="stylesheet" />
-  <link rel="stylesheet" href="styles.css" />
+  <link rel="stylesheet" href="styles.css?v=9" />
 </head>
 <body>
 
@@ -99,11 +99,12 @@
 
     <!-- SECTION 1: HOME / HERO (.page-kv) -->
     <section class="home-page page-kv" id="home">
-      <div class="kv-bg active" id="kvBg0" style="background-image:url('assets/V5_PV_Nu_GiengDoi.png')"></div>
-      <div class="kv-bg" id="kvBg1" style="background-image:url('assets/V5_PV_Nu_CongChua.png')"></div>
-      <div class="kv-bg" id="kvBg2" style="background-image:url('assets/V5_PV_Nu_PhuHo.png')"></div>
-      <div class="kv-bg" id="kvBg3" style="background-image:url('assets/V5_03_Spotlight_Nu_GiengDoi.png')"></div>
-      <div class="kv-bg" id="kvBg4" style="background-image:url('assets/V5_01_Hero_CongChua.png')"></div>
+      <div class="kv-bg active" id="kvBg0" style="background-image:url('assets/V5_PV_00_Banner_Clean.jpg')"></div>
+      <div class="kv-bg" id="kvBg1" style="background-image:url('assets/V5_PV_Nu_GiengDoi.png')"></div>
+      <div class="kv-bg" id="kvBg2" style="background-image:url('assets/V5_PV_Nu_CongChua.png')"></div>
+      <div class="kv-bg" id="kvBg3" style="background-image:url('assets/V5_PV_Nu_PhuHo.png')"></div>
+      <div class="kv-bg" id="kvBg4" style="background-image:url('assets/V5_03_Spotlight_Nu_GiengDoi.png')"></div>
+      <div class="kv-bg" id="kvBg5" style="background-image:url('assets/V5_01_Hero_CongChua.png')"></div>
       <div class="kv-flash" id="kvFlash"></div>
       <div class="kv-fluted"></div>
       <div class="kv-scrim"></div>
@@ -111,7 +112,7 @@
       <div class="kv-inner">
         <div class="kv-top-tag">
           <span class="reticle-sq cyan"></span>
-          <span id="kvCaption">PV 001 // LIÊN — BÊN HỒ NƯỚC &amp; CẦU GỖ</span>
+          <span id="kvCaption">PV 001 // CHÍNH THỨC RA MẮT — HAI MẶT MỘT THÂN (02.02.2027)</span>
         </div>
 
         <div class="kv-bottom">
@@ -120,7 +121,7 @@
             <div class="kv-tagline">// KINH DỊ DÂN GIAN · TÂM LÝ · GIẢI ĐỐ · LẨN TRỐN</div>
             <div class="store-row">
               <button class="store-badge" data-go="1">
-                <small>DOSSIER // 02</small>
+                <small>DOSSIER // 04</small>
                 <strong>XEM NHÂN VẬT</strong>
               </button>
               <button class="store-badge" data-go="3">
@@ -142,6 +143,7 @@
               <button class="pv-btn" data-pv="2">003</button>
               <button class="pv-btn" data-pv="3">004</button>
               <button class="pv-btn" data-pv="4">005</button>
+              <button class="pv-btn" data-pv="5">006</button>
             </div>
             <img class="kv-logo" src="assets/logo_main.png" alt="Hai Mặt – Oán Thân" />
             <div class="kv-wordmark-sub">HAI MẶT – OÁN THÂN</div>
@@ -197,8 +199,14 @@
               <img src="assets/V5_04_Spotlight_Nam_PhuHo.png" alt="Minh" loading="lazy" decoding="async" />
               <span>02 · MINH</span>
             </div>
-            <div class="char-slot locked">03 // SEALED</div>
-            <div class="char-slot locked">04 // SEALED</div>
+            <div class="char-slot" data-char="lien_human">
+              <img src="assets/V5_Spotlight_Lien_Human.png" alt="Liên (Nhân Gian)" loading="lazy" decoding="async" />
+              <span>03 · LIÊN (NGƯỜI)</span>
+            </div>
+            <div class="char-slot" data-char="phuho">
+              <img src="assets/V5_Spotlight_PhuHo.png" alt="Phú Hộ" loading="lazy" decoding="async" />
+              <span>04 · PHÚ HỘ</span>
+            </div>
             <div class="char-slot locked">05 // SEALED</div>
             <div class="char-slot locked">06 // SEALED</div>
           </div>
@@ -419,8 +427,14 @@
           <img src="assets/V5_04_Spotlight_Nam_PhuHo.png" alt="Minh" loading="lazy" decoding="async" />
           <div>02 · MINH — THẦY THUỐC</div>
         </div>
-        <div class="roster-card locked">03 // CLASSIFIED</div>
-        <div class="roster-card locked">04 // CLASSIFIED</div>
+        <div class="roster-card" data-pick="lien_human">
+          <img src="assets/V5_Spotlight_Lien_Human.png" alt="Liên (Nhân Gian)" loading="lazy" decoding="async" />
+          <div>03 · LIÊN — LÚC CÒN SỐNG</div>
+        </div>
+        <div class="roster-card" data-pick="phuho">
+          <img src="assets/V5_Spotlight_PhuHo.png" alt="Phú Hộ" loading="lazy" decoding="async" />
+          <div>04 · PHÚ HỘ — ĐỊA CHỦ</div>
+        </div>
       </div>
     </div>
   </div>
@@ -457,6 +471,6 @@
     <span>♪ BẬT NHẠC NỀN — <strong>HAI MẶT OÁN THÂN OST</strong></span>
   </button>
 
-  <script src="app.js"></script>
+  <script src="app.js?v=9"></script>
 </body>
 </html>
