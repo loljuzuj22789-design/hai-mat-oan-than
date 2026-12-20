@@ -1189,7 +1189,7 @@ html, body {
   gap: 18px;
   font-family: var(--ak-font-display);
   letter-spacing: 0.22em;
-  margin-top: 28px;
+  margin-top: 42px;
   position: relative;
   z-index: 15;
 }

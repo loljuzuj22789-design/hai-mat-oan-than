@@ -604,7 +604,8 @@
       const tx = Math.abs(diff) * 40;
       const rot = diff * 6;
       el.style.transform = `translate(${tx}px, ${ty}px) rotate(${rot}deg) scale(${diff === 0 ? 1 : 0.86})`;
-      el.style.opacity = Math.abs(diff) > 1 ? 0.18 : (diff === 0 ? 1 : 0.62);
+      el.style.opacity = Math.abs(diff) > 1 ? 0 : (diff === 0 ? 1 : 0.62);
+      el.style.pointerEvents = Math.abs(diff) > 1 ? 'none' : 'auto';
       el.style.zIndex = 10 - Math.abs(diff);
     });
     document.getElementById('arcIdx').textContent = `0${arcIdx + 1} / 0${CHAPTERS.length}`;
