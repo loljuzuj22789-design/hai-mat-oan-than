@@ -946,27 +946,62 @@
     if (e.target.id === 'lightboxModal') document.getElementById('lightboxModal').classList.remove('open');
   });
 
-  /* ---------- 10. AMBIENT HORROR WIND / DRONE (WEB AUDIO API, MUTED DEFAULT) ---------- */
-  let audioCtx = null, gainNode = null, bgmOn = false;
-  document.getElementById('bgmToggle').addEventListener('click', function () {
-    if (!audioCtx) {
-      const AC = window.AudioContext || window.webkitAudioContext;
-      if (!AC) return;
-      audioCtx = new AC();
-      const osc1 = audioCtx.createOscillator();
-      const osc2 = audioCtx.createOscillator();
-      const filt = audioCtx.createBiquadFilter();
-      gainNode = audioCtx.createGain();
-      osc1.type = 'sine'; osc1.frequency.value = 65.41; // C2 low eerie hum
-      osc2.type = 'triangle'; osc2.frequency.value = 98.0; // G2 fifth
-      filt.type = 'lowpass'; filt.frequency.value = 210;
-      gainNode.gain.value = 0.0;
-      osc1.connect(filt); osc2.connect(filt); filt.connect(gainNode); gainNode.connect(audioCtx.destination);
-      osc1.start(); osc2.start();
+  /* ---------- 10. ORIGINAL FOLKLORE × ARKNIGHTS OST (SEAMLESS LOOP + FADE) ---------- */
+  const bgmAudio = document.getElementById('bgmAudio');
+  const bgmBtn = document.getElementById('bgmToggle');
+  const bgmToast = document.getElementById('bgmToast');
+  let bgmOn = false;
+  let fadeRaf = null;
+
+  function fadeAudio(targetVol, durationMs, onDone) {
+    if (!bgmAudio) return;
+    if (fadeRaf) cancelAnimationFrame(fadeRaf);
+    const startVol = bgmAudio.volume;
+    const t0 = performance.now();
+    function step(now) {
+      const p = Math.min(1, (now - t0) / durationMs);
+      bgmAudio.volume = Math.max(0, Math.min(1, startVol + (targetVol - startVol) * p));
+      if (p < 1) {
+        fadeRaf = requestAnimationFrame(step);
+      } else {
+        fadeRaf = null;
+        if (onDone) onDone();
+      }
     }
-    bgmOn = !bgmOn;
-    if (audioCtx.state === 'suspended') audioCtx.resume();
-    gainNode.gain.setTargetAtTime(bgmOn ? 0.06 : 0.0, audioCtx.currentTime, 0.35);
-    this.classList.toggle('muted', !bgmOn);
-  });
+    fadeRaf = requestAnimationFrame(step);
+  }
+
+  function hideToast() {
+    if (bgmToast) bgmToast.classList.add('hide');
+  }
+
+  function setBgmState(play) {
+    if (!bgmAudio || !bgmBtn) return;
+    bgmOn = play;
+    if (play) {
+      bgmAudio.volume = 0;
+      const pr = bgmAudio.play();
+      if (pr && pr.catch) {
+        pr.catch(() => {
+          bgmOn = false;
+          bgmBtn.classList.remove('playing');
+          bgmBtn.classList.add('muted');
+        });
+      }
+      bgmBtn.classList.add('playing');
+      bgmBtn.classList.remove('muted');
+      fadeAudio(0.58, 700);
+      hideToast();
+    } else {
+      bgmBtn.classList.remove('playing');
+      bgmBtn.classList.add('muted');
+      fadeAudio(0.0, 350, () => { bgmAudio.pause(); });
+    }
+  }
+
+  if (bgmBtn) bgmBtn.addEventListener('click', () => setBgmState(!bgmOn));
+  if (bgmToast) {
+    bgmToast.addEventListener('click', () => setBgmState(true));
+    setTimeout(hideToast, 8500);
+  }
 })();

@@ -247,24 +247,95 @@ html, body {
 }
 .nav-status b { color: var(--ak-cyan); font-weight: 700; }
 .bgm-btn {
-  width: 36px; height: 36px;
-  background: transparent;
+  height: 34px;
+  padding: 0 11px;
+  background: rgba(14, 18, 22, 0.55);
   border: 1px solid rgba(255,255,255,0.34);
-  color: #ffffff;
-  display: grid;
-  place-items: center;
+  color: rgba(255,255,255,0.82);
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
   cursor: pointer;
   position: relative;
-  transition: all 0.2s;
+  font-family: var(--ak-font-ui);
+  font-size: 11px;
+  font-weight: 700;
+  letter-spacing: 0.14em;
+  transition: all 0.22s var(--ak-ease);
 }
-.bgm-btn:hover { border-color: var(--ak-cyan); color: var(--ak-cyan); }
-.bgm-btn svg { width: 17px; height: 17px; }
+.bgm-btn:hover { border-color: var(--ak-cyan); color: #ffffff; }
+.bgm-btn.playing {
+  border-color: var(--ak-cyan);
+  background: rgba(34, 184, 238, 0.14);
+  color: #ffffff;
+}
+.eq-bars {
+  display: inline-flex;
+  align-items: flex-end;
+  gap: 2px;
+  height: 12px;
+}
+.eq-bars i {
+  display: block;
+  width: 2.5px;
+  height: 4px;
+  background: rgba(255,255,255,0.65);
+  transition: height 0.2s, background 0.2s;
+}
+.bgm-btn.playing .eq-bars i {
+  background: var(--ak-cyan);
+  animation: eqBounce 0.85s ease-in-out infinite;
+}
+.bgm-btn.playing .eq-bars i:nth-child(2) { animation-delay: 0.2s; }
+.bgm-btn.playing .eq-bars i:nth-child(3) { animation-delay: 0.42s; }
+@keyframes eqBounce {
+  0%, 100% { height: 3px; }
+  50% { height: 12px; }
+}
 .bgm-btn.muted::after {
   content: '';
   position: absolute;
-  width: 26px; height: 1.6px;
-  background: #ffffff;
-  transform: rotate(-45deg);
+  left: 6px;
+  right: 6px;
+  top: 50%;
+  height: 1.5px;
+  background: rgba(255,255,255,0.7);
+  transform: rotate(-16deg);
+}
+
+/* Floating non-intrusive OST prompt toast */
+.bgm-toast {
+  position: fixed;
+  right: calc(var(--rail-w) + 22px);
+  bottom: 40px;
+  z-index: 980;
+  background: rgba(14, 19, 24, 0.90);
+  backdrop-filter: blur(10px);
+  border: 1px solid rgba(255, 255, 255, 0.26);
+  border-left: 3px solid var(--ak-cyan);
+  color: #ffffff;
+  font-family: var(--ak-font-ui);
+  font-size: 12px;
+  letter-spacing: 0.14em;
+  padding: 10px 16px;
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  cursor: pointer;
+  box-shadow: 0 12px 28px rgba(0, 0, 0, 0.36);
+  transition: opacity 0.4s var(--ak-ease), transform 0.4s var(--ak-ease), border-color 0.2s;
+}
+.bgm-toast strong { color: var(--ak-cyan); font-weight: 700; }
+.bgm-toast:hover { border-color: var(--ak-cyan); transform: translateY(-2px); }
+.bgm-toast.hide { opacity: 0; transform: translateY(10px); pointer-events: none; }
+.bgm-toast-dot {
+  width: 7px; height: 7px;
+  background: var(--ak-cyan);
+  animation: pulseDot 1.6s ease-in-out infinite;
+}
+@keyframes pulseDot {
+  0%, 100% { opacity: 1; transform: scale(1); }
+  50% { opacity: 0.45; transform: scale(0.8); }
 }
 
 /* ---------- Persistent Right Vertical Social Rail (.home-share) ---------- */
@@ -1731,7 +1802,15 @@ html, body {
   .nav-brand img { height: 28px; }
   .nav-brand span { display: inline; font-size: 12px; letter-spacing: 0.12em; }
   .nav-right { gap: 10px; }
-  .bgm-btn { width: 34px; height: 34px; }
+  .bgm-btn { height: 32px; padding: 0 9px; }
+  .bgm-toast {
+    left: 14px;
+    right: 14px;
+    bottom: 16px;
+    justify-content: center;
+    font-size: 11px;
+    padding: 9px 12px;
+  }
 
   .home-wrap { transform: none !important; }
   .home-page {
